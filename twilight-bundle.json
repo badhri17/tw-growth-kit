@@ -8061,6 +8061,66 @@
                     "variant": "h5"
                 },
                 {
+                    "type": "items",
+                    "icon": "sicon-keyboard_arrow_down",
+                    "id": "header_layout",
+                    "label": "موضع العنوان (على سطح المكتب)",
+                    "format": "dropdown-list",
+                    "source": "Manual",
+                    "required": false,
+                    "description": "«علوي بالمنتصف» يعرض العنوان فوق القسم بالكامل، و«جانبي فوق البطاقة» يضع العنوان فوق بطاقة التفاصيل مباشرة بجانب صورة المنتج (بأسلوب صفحات المنتجات الحديثة).",
+                    "value": "top",
+                    "selected": [
+                        {
+                            "label": "علوي بالمنتصف",
+                            "value": "top",
+                            "key": "hl-top"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "علوي بالمنتصف",
+                            "value": "top",
+                            "key": "hl-top"
+                        },
+                        {
+                            "label": "جانبي فوق البطاقة",
+                            "value": "side",
+                            "key": "hl-side"
+                        }
+                    ]
+                },
+                {
+                    "type": "items",
+                    "icon": "sicon-keyboard_arrow_down",
+                    "id": "mobile_card_layout",
+                    "label": "شكل البطاقة على الجوال",
+                    "format": "dropdown-list",
+                    "source": "Manual",
+                    "required": false,
+                    "description": "«عمودية» تعرض الصورة فوق النص مع تداخل لطيف أسفل المنتج، و«أفقية مدمجة» تضع صورة الميزة بجانب النص بدون تداخل لتظهر الصورة والبطاقة معًا في شاشة الجوال.",
+                    "value": "stacked",
+                    "selected": [
+                        {
+                            "label": "عمودية (كلاسيكي)",
+                            "value": "stacked",
+                            "key": "mcl-stack"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "عمودية (كلاسيكي)",
+                            "value": "stacked",
+                            "key": "mcl-stack"
+                        },
+                        {
+                            "label": "أفقية مدمجة",
+                            "value": "compact",
+                            "key": "mcl-compact"
+                        }
+                    ]
+                },
+                {
                     "type": "boolean",
                     "icon": "sicon-toggle-off",
                     "id": "reverse_layout",
@@ -8189,7 +8249,7 @@
                     "format": "dropdown-list",
                     "source": "Manual",
                     "required": false,
-                    "description": "تحكّم بعرض صورة الميزة داخل البطاقة. «كبير» يعرض الصورة بعرض واسع لكن مع هامش بسيط على الجانبين، وتصغر تدريجيًا مع «متوسط» و«صغير». تُحاذى الصورة في المنتصف دائمًا.",
+                    "description": "تحكّم بعرض صورة الميزة داخل البطاقة. «ممتد للحافة» يملأ أعلى البطاقة من الحافة للحافة بدون هوامش لجميع أحجام البطاقة، بينما «كبير / متوسط / صغير» تعرض الصورة داخل البطاقة مع هامش وتوسيط.",
                     "selected": [
                         {
                             "label": "متوسط",
@@ -8198,6 +8258,11 @@
                         }
                     ],
                     "options": [
+                        {
+                            "label": "ممتد للحافة (كامل العرض)",
+                            "value": "full",
+                            "key": "mw-full"
+                        },
                         {
                             "label": "كبير",
                             "value": "large",
@@ -8263,10 +8328,69 @@
                     "type": "boolean",
                     "icon": "sicon-toggle-off",
                     "id": "show_pills",
-                    "label": "إظهار أرقام التنقل في البطاقة",
-                    "description": "أزرار مرقّمة أسفل البطاقة للتنقل بين المميزات.",
+                    "label": "إظهار أزرار التنقل في البطاقة",
+                    "description": "تتيح للزائر التنقل بين المميزات مباشرة من داخل بطاقة التفاصيل.",
                     "format": "switch",
                     "selected": true,
+                    "required": false
+                },
+                {
+                    "type": "items",
+                    "icon": "sicon-keyboard_arrow_down",
+                    "id": "nav_style",
+                    "label": "أسلوب التنقل في البطاقة",
+                    "format": "dropdown-list",
+                    "source": "Manual",
+                    "required": false,
+                    "description": "«أرقام دائرية» يعرض أزرارًا مرقّمة، و«شريط تحكم» يعرض عدّادًا (01 / 04) مع أشرطة تقدم وأسهم السابق/التالي.",
+                    "value": "pills",
+                    "selected": [
+                        {
+                            "label": "أرقام دائرية",
+                            "value": "pills",
+                            "key": "ns-pills"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "أرقام دائرية",
+                            "value": "pills",
+                            "key": "ns-pills"
+                        },
+                        {
+                            "label": "شريط تحكم (عدّاد وأسهم)",
+                            "value": "controls",
+                            "key": "ns-ctrl"
+                        }
+                    ],
+                    "conditions": [
+                        {
+                            "id": "show_pills",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "type": "boolean",
+                    "icon": "sicon-toggle-off",
+                    "id": "enable_zoom",
+                    "label": "إمكانية تكبير صورة الميزة",
+                    "description": "يضيف زر تكبير على صورة الميزة لفتحها في نافذة مكبّرة مع أسهم للتنقل بين المميزات.",
+                    "format": "switch",
+                    "value": false,
+                    "selected": false,
+                    "required": false
+                },
+                {
+                    "type": "boolean",
+                    "icon": "sicon-toggle-off",
+                    "id": "fade_stage_edges",
+                    "label": "دمج أطراف صورة المنتج مع الخلفية",
+                    "description": "يُذوّب حواف صورة المنتج بتدرّج ناعم لتندمج مع خلفية القسم (مثالي للصور ذات الخلفية القريبة من لون القسم).",
+                    "format": "switch",
+                    "value": false,
+                    "selected": false,
                     "required": false
                 },
                 {

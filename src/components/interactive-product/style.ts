@@ -4,8 +4,8 @@ import { css } from "lit";
  * Growth Kit — Interactive Product styles.
  *
  * Mobile-first, RTL-first. The mobile layout is the base rule (image on top,
- * detail card below); desktop enhancements (side-by-side row, sticky card) live
- * inside `@media (min-width: 768px)`.
+ * detail card below); desktop enhancements (side-by-side row or side-header
+ * grid, sticky card) live inside `@media (min-width: 768px)`.
  *
  * Colours are driven by CSS custom properties resolved in the component. A base
  * palette is selected with `[data-theme]`; any explicit merchant colour overrides
@@ -80,7 +80,7 @@ export const interactiveProductStyles = css`
   }
 
   /* ============================================================
-     SECTION + HEADER
+     SECTION + SHELL + HEADER
      ============================================================ */
   .ip {
     width: 100%;
@@ -95,9 +95,14 @@ export const interactiveProductStyles = css`
     overflow: hidden;
   }
 
+  .ip-shell {
+    max-width: 1280px;
+    margin-inline: auto;
+  }
+
   .ip-header {
     max-width: 720px;
-    margin: 0 auto clamp(1.75rem, 4vw, 2.75rem);
+    margin: 0 auto clamp(1.5rem, 4vw, 2.75rem);
     text-align: center;
   }
 
@@ -117,7 +122,7 @@ export const interactiveProductStyles = css`
     color: var(--ip-title);
     font-size: clamp(1.5rem, 4.5vw, 2.4rem);
     font-weight: 800;
-    line-height: 1.2;
+    line-height: 1.25;
     letter-spacing: -0.01em;
   }
   .ip-title::after {
@@ -145,6 +150,14 @@ export const interactiveProductStyles = css`
     line-height: 1.7;
   }
 
+  /* Side-header style keeps a cleaner editorial header without the bottom underline. */
+  .ip[data-header-layout="side"] .ip-title::after {
+    display: none;
+  }
+  .ip[data-header-layout="side"] .ip-subtitle {
+    margin-top: 0.55rem;
+  }
+
   .ip-empty {
     margin: 0;
     text-align: center;
@@ -154,18 +167,20 @@ export const interactiveProductStyles = css`
   }
 
   /* ============================================================
-     CONTENT LAYOUT (mobile: stacked → desktop: row)
+     CONTENT LAYOUT (mobile: stacked → desktop: row / side-header grid)
      ============================================================ */
   .ip-content {
     display: flex;
     flex-direction: column;
-    /* Mobile: zero base gap — the card is then pulled up under the product (see
-       .ip-details margin-top) to create the overlap. A real gap is restored on
-       desktop where the two sit side by side. */
+    /* Mobile stacked: zero base gap — the card is then pulled up under the
+       product (see .ip-details margin-top) to create the overlap. */
     gap: 0;
-    max-width: 1280px;
-    margin-inline: auto;
     align-items: stretch;
+  }
+
+  /* Compact mobile layout separates the stage and card cleanly with no overlap. */
+  .ip[data-mobile-card="compact"] .ip-content {
+    gap: 1rem;
   }
 
   @media (min-width: 768px) {
@@ -176,6 +191,85 @@ export const interactiveProductStyles = css`
     }
     .ip-content[data-reverse="on"] {
       flex-direction: row-reverse;
+    }
+
+    /* Side-header desktop layout: stage spans full height on one side, header
+       sits directly above the detail card on the opposite side. */
+    .ip[data-header-layout="side"] .ip-shell {
+      --ip-side-col: clamp(340px, 34vw, 450px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) var(--ip-side-col);
+      grid-template-rows: 1fr auto auto 1fr;
+      column-gap: clamp(2rem, 4.5vw, 4.5rem);
+      align-items: center;
+    }
+    .ip[data-header-layout="side"][data-card-size="small"] .ip-shell {
+      --ip-side-col: clamp(300px, 28vw, 360px);
+    }
+    .ip[data-header-layout="side"][data-card-size="large"] .ip-shell {
+      --ip-side-col: clamp(400px, 40vw, 540px);
+    }
+    .ip[data-header-layout="side"][data-reverse="on"] .ip-shell {
+      grid-template-columns: var(--ip-side-col) minmax(0, 1.2fr);
+    }
+
+    .ip[data-header-layout="side"] .ip-content {
+      display: contents;
+    }
+    .ip[data-header-layout="side"] .ip-stage-wrap {
+      grid-column: 1;
+      grid-row: 1 / 5;
+      align-self: center;
+    }
+    .ip[data-header-layout="side"] .ip-header {
+      grid-column: 2;
+      grid-row: 2;
+      max-width: none;
+      width: 100%;
+      margin: 0 0 clamp(1.25rem, 2.5vw, 1.85rem);
+      text-align: start;
+    }
+    .ip[data-header-layout="side"] .ip-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--ip-subtitle);
+      letter-spacing: 2.2px;
+      margin-bottom: 0.55rem;
+    }
+    .ip[data-header-layout="side"] .ip-eyebrow::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 26px;
+      height: 3px;
+      border-radius: 3px;
+      background: var(--ip-accent);
+    }
+    .ip[data-header-layout="side"] .ip-title {
+      display: block;
+      font-size: clamp(1.9rem, 3.2vw, 2.9rem);
+      line-height: 1.28;
+    }
+    .ip[data-header-layout="side"] .ip-subtitle {
+      margin: 0.5rem 0 0;
+      max-width: none;
+    }
+    .ip[data-header-layout="side"] .ip-details {
+      grid-column: 2;
+      grid-row: 3;
+      position: relative;
+      top: 0;
+      width: 100%;
+      max-width: none;
+      align-self: start;
+    }
+    /* Reversed side-header swaps columns cleanly. */
+    .ip[data-header-layout="side"][data-reverse="on"] .ip-stage-wrap {
+      grid-column: 2;
+    }
+    .ip[data-header-layout="side"][data-reverse="on"] .ip-header,
+    .ip[data-header-layout="side"][data-reverse="on"] .ip-details {
+      grid-column: 1;
     }
   }
 
@@ -208,6 +302,7 @@ export const interactiveProductStyles = css`
     --ip-hs: 34px;
     box-shadow: var(--ip-stage-shadow);
     line-height: 0; /* kill descender gap under the inline image */
+    touch-action: pan-y;
   }
 
   .ip[data-hs="small"] .ip-stage {
@@ -235,6 +330,32 @@ export const interactiveProductStyles = css`
     border-radius: var(--ip-radius);
     user-select: none;
     -webkit-user-drag: none;
+  }
+
+  /* Soft edge mask for product photos whose background closely matches the section. */
+  .ip[data-fade-edges="on"] .ip-stage {
+    box-shadow: none;
+  }
+  .ip[data-fade-edges="on"] .ip-img {
+    border-radius: 0;
+    -webkit-mask-image: linear-gradient(
+        90deg,
+        transparent,
+        #000 10%,
+        #000 90%,
+        transparent
+      ),
+      linear-gradient(180deg, transparent, #000 2%, #000 98%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(
+        90deg,
+        transparent,
+        #000 10%,
+        #000 90%,
+        transparent
+      ),
+      linear-gradient(180deg, transparent, #000 2%, #000 98%, transparent);
+    mask-composite: intersect;
   }
 
   .ip-stage-empty {
@@ -337,14 +458,14 @@ export const interactiveProductStyles = css`
   .ip-details {
     /* Size-tier-driven: padding + desktop max-width. "medium" = base. */
     --ip-card-pad: clamp(1.25rem, 4vw, 1.75rem);
-    /* Mobile only: the product image overlaps the top of the card. The card is
-       pulled up under the product (margin-top), then its content is padded down
-       so it clears the overlapping image. Both neutralised on desktop, where the
-       card sits beside the image. */
+    /* Mobile stacked only: the product image overlaps the top of the card. The
+       card is pulled up under the product (margin-top), then its content is
+       padded down so it clears the overlapping image. Both neutralised on
+       desktop and in compact mobile layout. */
     --ip-overlap: clamp(2rem, 9vw, 3.25rem);
     --ip-card-pad-top: calc(var(--ip-card-pad) + var(--ip-overlap));
     --ip-card-max: 430px;
-    /* Feature-image width inside the card; "large" (default) is inset, not 100%. */
+    /* Feature-image width inside the card; "large" is inset (88%), "full" is edge-to-edge. */
     --ip-media-width: 88%;
     width: 100%;
     /* Below the product, which overlaps it from above. */
@@ -357,14 +478,19 @@ export const interactiveProductStyles = css`
     margin-top: calc(-1 * var(--ip-overlap));
     padding: var(--ip-card-pad);
     padding-top: var(--ip-card-pad-top);
+    touch-action: pan-y;
+  }
+
+  /* Clip full-bleed header media cleanly to the card's rounded corners. */
+  .ip[data-card-size="small"] .ip-details,
+  .ip[data-media-width="full"] .ip-details {
+    overflow: hidden;
   }
 
   /* Card size tiers (mobile values; desktop refined below). */
   .ip[data-card-size="small"] .ip-details {
     --ip-card-pad: clamp(0.85rem, 3vw, 1.1rem);
     --ip-card-max: 340px;
-    /* Clip the full-bleed image header to the card's rounded corners. */
-    overflow: hidden;
   }
   .ip[data-card-size="large"] .ip-details {
     --ip-card-pad: clamp(1.5rem, 5vw, 2.25rem);
@@ -379,27 +505,8 @@ export const interactiveProductStyles = css`
     --ip-media-width: 50%;
   }
 
-  @media (min-width: 768px) {
-    .ip-details {
-      --ip-card-pad: clamp(1.5rem, 2.4vw, 2.25rem);
-      flex: 0.85;
-      max-width: var(--ip-card-max);
-      position: sticky;
-      top: 32px;
-      align-self: flex-start;
-      /* No overlap on desktop: card sits beside the image with uniform padding. */
-      margin-top: 0;
-      padding: var(--ip-card-pad);
-    }
-    .ip[data-card-size="small"] .ip-details {
-      --ip-card-pad: clamp(1rem, 1.6vw, 1.35rem);
-    }
-    .ip[data-card-size="large"] .ip-details {
-      --ip-card-pad: clamp(1.75rem, 2.8vw, 2.6rem);
-    }
-  }
-
   .ip-detail-media {
+    position: relative;
     width: 100%;
     /* Capped by the chosen feature-image width; a narrowed image is always
        horizontally centered inside the card, regardless of content alignment. */
@@ -426,16 +533,19 @@ export const interactiveProductStyles = css`
     width: 100%;
     height: 100%;
     object-fit: cover;
+    user-select: none;
+    -webkit-user-drag: none;
   }
 
-  /* Small card: the feature image becomes a full-bleed header that sits flush on
-     top of the card (negative margins cancel the card padding) — no gap. Only
-     when the image is at full width; a narrowed image stays contained + aligned. */
+  /* Full-bleed feature media: sits flush on the top & sides of the card.
+     Applies whenever media-width="full" (any card size), and also preserves
+     legacy small-card + large-media behaviour. */
+  .ip[data-media-width="full"] .ip-detail-media,
   .ip[data-card-size="small"][data-media-width="large"] .ip-detail-media {
     width: auto;
     max-width: none;
-    /* Cancel only the normal padding (not the overlap) so the full-bleed header
-       begins just below the overlapping product, edge-to-edge. */
+    /* Cancel only the normal padding (not mobile overlap) so the full-bleed
+       header begins cleanly at the top edge (or below mobile overlap). */
     margin-top: calc(-1 * var(--ip-card-pad));
     margin-inline: calc(-1 * var(--ip-card-pad));
     margin-bottom: var(--ip-card-pad);
@@ -443,7 +553,212 @@ export const interactiveProductStyles = css`
   }
 
   /* ------------------------------------------------------------
-     Content alignment (title, description, narrowed image, pills)
+     Compact horizontal mobile card (< 768px only)
+     ------------------------------------------------------------ */
+  .ip[data-mobile-card="compact"] .ip-details {
+    margin-top: 0;
+    padding: 0.9rem;
+    display: grid;
+    grid-template-columns: clamp(86px, 26vw, 132px) minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    column-gap: 0.95rem;
+    align-items: center;
+  }
+  .ip[data-mobile-card="compact"] .ip-details[data-has-media="false"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ip[data-mobile-card="compact"] .ip-detail-media {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 1 / 1;
+    margin: 0;
+    border-radius: calc(var(--ip-radius) - 7px);
+  }
+  .ip[data-mobile-card="compact"] .ip-detail-media[data-aspect="natural"] .ip-detail-img {
+    height: 100%;
+  }
+  .ip[data-mobile-card="compact"] .ip-detail-title,
+  .ip[data-mobile-card="compact"] .ip-detail-desc {
+    grid-column: 2;
+  }
+  .ip[data-mobile-card="compact"] .ip-details[data-has-media="false"] .ip-detail-title,
+  .ip[data-mobile-card="compact"] .ip-details[data-has-media="false"] .ip-detail-desc {
+    grid-column: 1;
+  }
+  .ip[data-mobile-card="compact"] .ip-detail-title {
+    align-self: end;
+    font-size: clamp(0.95rem, 4vw, 1.15rem);
+    margin: 0 0 0.25rem;
+    line-height: 1.4;
+  }
+  .ip[data-mobile-card="compact"] .ip-detail-desc {
+    align-self: start;
+    font-size: clamp(0.8rem, 3.2vw, 0.9rem);
+    line-height: 1.65;
+    min-height: 0;
+  }
+  .ip[data-mobile-card="compact"] .ip-pills,
+  .ip[data-mobile-card="compact"] .ip-controls {
+    grid-column: 1 / -1;
+    margin-top: 0.9rem;
+  }
+
+  /* Restore normal vertical card layout on desktop (>= 768px). */
+  @media (min-width: 768px) {
+    .ip-details {
+      --ip-card-pad: clamp(1.5rem, 2.4vw, 2.25rem);
+      flex: 0.85;
+      max-width: var(--ip-card-max);
+      position: sticky;
+      top: 32px;
+      align-self: flex-start;
+      /* No overlap on desktop: card sits beside the image with uniform padding. */
+      margin-top: 0;
+      padding: var(--ip-card-pad);
+    }
+    .ip[data-card-size="small"] .ip-details {
+      --ip-card-pad: clamp(1rem, 1.6vw, 1.35rem);
+    }
+    .ip[data-card-size="large"] .ip-details {
+      --ip-card-pad: clamp(1.75rem, 2.8vw, 2.6rem);
+    }
+
+    /* Reset compact mobile overrides on desktop. */
+    .ip[data-mobile-card="compact"] .ip-details {
+      display: block;
+      padding: var(--ip-card-pad);
+    }
+    .ip[data-mobile-card="compact"] .ip-detail-media {
+      width: 100%;
+      max-width: var(--ip-media-width);
+      aspect-ratio: var(--ip-detail-aspect);
+      margin-inline: auto;
+      margin-bottom: 1.25rem;
+      border-radius: calc(var(--ip-radius) - 6px);
+    }
+    .ip[data-mobile-card="compact"] .ip-detail-media[data-aspect="natural"] {
+      aspect-ratio: auto;
+    }
+    .ip[data-mobile-card="compact"] .ip-detail-media[data-aspect="natural"] .ip-detail-img {
+      height: auto;
+    }
+    .ip[data-mobile-card="compact"][data-media-width="full"] .ip-detail-media,
+    .ip[data-mobile-card="compact"][data-card-size="small"][data-media-width="large"] .ip-detail-media {
+      width: auto;
+      max-width: none;
+      margin-top: calc(-1 * var(--ip-card-pad));
+      margin-inline: calc(-1 * var(--ip-card-pad));
+      margin-bottom: var(--ip-card-pad);
+      border-radius: 0;
+    }
+    .ip[data-mobile-card="compact"] .ip-detail-title {
+      font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+      margin: 0 0 0.7rem;
+      line-height: 1.4;
+    }
+    .ip[data-mobile-card="compact"][data-card-size="small"] .ip-detail-title {
+      font-size: clamp(1.05rem, 2.2vw, 1.22rem);
+      margin-bottom: 0.5rem;
+    }
+    .ip[data-mobile-card="compact"][data-card-size="large"] .ip-detail-title {
+      font-size: clamp(1.3rem, 3vw, 1.7rem);
+    }
+    .ip[data-mobile-card="compact"] .ip-detail-desc {
+      font-size: clamp(0.95rem, 1.8vw, 1.02rem);
+      line-height: 1.85;
+      min-height: 3.6em;
+    }
+    .ip[data-mobile-card="compact"][data-card-size="small"] .ip-detail-desc {
+      font-size: clamp(0.9rem, 1.6vw, 0.96rem);
+      line-height: 1.7;
+    }
+    .ip[data-mobile-card="compact"][data-card-size="large"] .ip-detail-desc {
+      font-size: clamp(1rem, 2vw, 1.12rem);
+    }
+    .ip[data-mobile-card="compact"] .ip-pills,
+    .ip[data-mobile-card="compact"] .ip-controls {
+      margin-top: 1.5rem;
+    }
+  }
+
+  /* ------------------------------------------------------------
+     Zoom trigger button on detail media
+     ------------------------------------------------------------ */
+  .ip-zoom-btn {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0.65rem;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    border-radius: inherit;
+  }
+  .ip-zoom-btn:focus-visible {
+    outline: 3px solid var(--ip-accent);
+    outline-offset: -3px;
+  }
+  .ip-zoom-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(16, 18, 22, 0.48);
+    border: 1px solid rgba(255, 255, 255, 0.36);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transition: background 0.2s var(--ip-ease), transform 0.2s var(--ip-ease);
+  }
+  .ip-zoom-btn:hover .ip-zoom-icon {
+    background: rgba(16, 18, 22, 0.78);
+    transform: scale(1.06);
+  }
+  .ip-zoom-icon svg {
+    width: 15px;
+    height: 15px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ip[data-mobile-card="compact"] .ip-zoom-btn {
+    padding: 0.35rem;
+  }
+  .ip[data-mobile-card="compact"] .ip-zoom-icon {
+    width: 26px;
+    height: 26px;
+  }
+  .ip[data-mobile-card="compact"] .ip-zoom-icon svg {
+    width: 13px;
+    height: 13px;
+  }
+  @media (min-width: 768px) {
+    .ip[data-mobile-card="compact"] .ip-zoom-btn {
+      padding: 0.8rem;
+    }
+    .ip[data-mobile-card="compact"] .ip-zoom-icon {
+      width: 34px;
+      height: 34px;
+    }
+    .ip[data-mobile-card="compact"] .ip-zoom-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  /* ------------------------------------------------------------
+     Content alignment (title, description, pills)
      ------------------------------------------------------------ */
   .ip[data-content-align="center"] .ip-details {
     text-align: center;
@@ -474,6 +789,12 @@ export const interactiveProductStyles = css`
     font-size: clamp(0.95rem, 1.8vw, 1.02rem);
     line-height: 1.85;
   }
+  @media (min-width: 768px) {
+    /* Stabilize card height across descriptions of varying length. */
+    .ip-detail-desc {
+      min-height: 3.6em;
+    }
+  }
 
   /* Type scale per card size. */
   .ip[data-card-size="small"] .ip-detail-title {
@@ -491,16 +812,28 @@ export const interactiveProductStyles = css`
     font-size: clamp(1rem, 2vw, 1.12rem);
   }
 
-  /* Cross-fade replayed imperatively on selection change. */
-  .ip-detail-img.is-enter,
+  /* Smooth focus-in on image, cross-fade on text when selection changes. */
+  .ip-detail-img.is-enter {
+    animation: ip-focus-in 0.42s var(--ip-ease) both;
+  }
+  @keyframes ip-focus-in {
+    from {
+      opacity: 0.45;
+      transform: scale(1.03);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
   .ip-detail-title.is-enter,
   .ip-detail-desc.is-enter {
-    animation: ip-detail-in 0.4s var(--ip-ease) both;
+    animation: ip-detail-in 0.38s var(--ip-ease) both;
   }
   @keyframes ip-detail-in {
     from {
       opacity: 0;
-      transform: translateY(8px);
+      transform: translateY(7px);
     }
     to {
       opacity: 1;
@@ -508,7 +841,7 @@ export const interactiveProductStyles = css`
     }
   }
 
-  /* --- Nav pills --- */
+  /* --- Nav pills (classic numbered circles) --- */
   .ip-pills {
     display: flex;
     flex-wrap: wrap;
@@ -558,6 +891,253 @@ export const interactiveProductStyles = css`
     width: 32px;
     height: 32px;
     font-size: 0.8rem;
+  }
+
+  /* --- Modern Controls Bar (counter + progress track + arrows) --- */
+  .ip-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: 1.4rem;
+  }
+  .ip[data-card-size="small"] .ip-controls {
+    gap: 0.65rem;
+    margin-top: 1.05rem;
+  }
+
+  .ip-counter {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    direction: ltr;
+    font-variant-numeric: tabular-nums;
+    flex: 0 0 auto;
+  }
+  .ip-counter-cur {
+    color: var(--ip-card-title);
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+  .ip-counter-sep,
+  .ip-counter-total {
+    color: var(--ip-card-text);
+    opacity: 0.72;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .ip-track {
+    display: flex;
+    align-items: center;
+    gap: 0.28rem;
+    margin-inline-end: auto;
+    min-width: 0;
+  }
+  .ip-track-seg {
+    flex: 0 1 26px;
+    min-width: 14px;
+    width: 24px;
+    height: 34px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    border-radius: 6px;
+  }
+  .ip-track-seg::before {
+    content: "";
+    width: 100%;
+    height: 3px;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--ip-card-text) 22%, transparent);
+    transition: background 0.2s var(--ip-ease);
+  }
+  .ip-track-seg:hover::before {
+    background: color-mix(in srgb, var(--ip-accent) 55%, transparent);
+  }
+  .ip-track-seg[data-active="true"]::before {
+    background: var(--ip-accent);
+  }
+  .ip-track-seg:focus-visible {
+    outline: 2px solid var(--ip-accent);
+    outline-offset: 2px;
+  }
+
+  .ip-arrows {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex: 0 0 auto;
+  }
+  .ip-arrow {
+    width: 38px;
+    height: 38px;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--ip-card-text) 24%, transparent);
+    background: transparent;
+    color: var(--ip-card-title);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background 0.18s var(--ip-ease), border-color 0.18s var(--ip-ease),
+      color 0.18s var(--ip-ease), transform 0.16s var(--ip-ease);
+  }
+  .ip-arrow svg {
+    width: 17px;
+    height: 17px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ip-arrow:hover {
+    background: var(--ip-card-title);
+    border-color: var(--ip-card-title);
+    color: var(--ip-card-bg);
+  }
+  .ip-arrow:active {
+    transform: scale(0.94);
+  }
+  .ip-arrow:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ip-accent) 38%, transparent);
+  }
+  .ip[data-card-size="small"] .ip-arrow {
+    width: 34px;
+    height: 34px;
+  }
+
+  /* ============================================================
+     ZOOM LIGHTBOX MODAL
+     ============================================================ */
+  .ip-lightbox {
+    padding: 0;
+    border: 1px solid var(--ip-card-border);
+    border-radius: clamp(18px, 3vw, 24px);
+    background: var(--ip-card-bg);
+    color: var(--ip-card-title);
+    width: min(92vw, 760px);
+    max-width: none;
+    max-height: 90dvh;
+    overflow: hidden;
+    box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
+    margin: auto;
+  }
+  .ip-lightbox[open] {
+    display: flex;
+    flex-direction: column;
+    animation: ip-dialog-in 0.24s var(--ip-ease) both;
+  }
+  .ip-lightbox::backdrop {
+    background: rgba(12, 14, 18, 0.62);
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+  }
+  @keyframes ip-dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .ip-lb-media {
+    position: relative;
+    width: 100%;
+    background: color-mix(in srgb, var(--ip-card-text) 10%, var(--ip-card-bg));
+    overflow: hidden;
+    touch-action: pan-y;
+    flex: 1 1 auto;
+    /* Keep the close button accessible on text-only features. */
+    min-height: calc(14px + 38px + 14px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ip-lb-img {
+    display: block;
+    width: 100%;
+    max-height: 62dvh;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .ip-lb-close {
+    position: absolute;
+    top: 14px;
+    inset-inline-end: 14px;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(18, 20, 24, 0.65);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transition: background 0.18s var(--ip-ease);
+  }
+  .ip-lb-close:hover {
+    background: rgba(18, 20, 24, 0.9);
+  }
+  .ip-lb-close svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ip-lb-bar {
+    overflow-y: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: clamp(1rem, 3vw, 1.5rem) clamp(1.1rem, 3.5vw, 1.75rem);
+    touch-action: pan-y;
+  }
+  .ip-lb-copy {
+    flex: 1 1 240px;
+    min-width: 0;
+  }
+  .ip-lb-title {
+    margin: 0 0 0.35rem;
+    color: var(--ip-card-title);
+    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .ip-lb-desc {
+    margin: 0;
+    color: var(--ip-card-text);
+    font-size: clamp(0.88rem, 1.6vw, 0.96rem);
+    line-height: 1.7;
+  }
+  .ip-lb-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 0 0 auto;
   }
 
   /* ============================================================
@@ -624,7 +1204,8 @@ export const interactiveProductStyles = css`
     }
     .ip-detail-img.is-enter,
     .ip-detail-title.is-enter,
-    .ip-detail-desc.is-enter {
+    .ip-detail-desc.is-enter,
+    .ip-lightbox[open] {
       animation: none !important;
     }
   }
