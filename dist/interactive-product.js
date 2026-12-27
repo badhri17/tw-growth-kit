@@ -1,4 +1,4 @@
-import { LitElement as N, css as j, html as n, nothing as l } from "lit";
+import { LitElement as N, css as j, html as n, nothing as d } from "lit";
 import { property as P, state as z } from "lit/decorators.js";
 function R(s, e) {
   if (typeof s == "string") return s;
@@ -21,8 +21,8 @@ class V extends N {
    */
   static registerSallaComponent(e) {
     const t = String(e || "").trim(), i = t.toLowerCase().replace(/[^a-z0-9._-]/g, "-"), a = i.includes("-") ? i : `salla-${i || "component"}`, r = () => `${a}-${Math.random().toString(36).substring(2, 8)}`, o = () => {
-      var d;
-      const c = (d = window.Salla) == null ? void 0 : d.bundles;
+      var l;
+      const c = (l = window.Salla) == null ? void 0 : l.bundles;
       return c && typeof c.registerComponent == "function" ? (c.registerComponent(t, {
         component: this,
         dynamicTagName: r()
@@ -87,12 +87,12 @@ const x = {
   xl: 128
 };
 function F(s, e, t = "md", i = "md") {
-  const a = e(s == null ? void 0 : s.space_top, t), r = e(s == null ? void 0 : s.space_bottom, i), o = x[a] ?? x.md, p = x[r] ?? x.md, c = w[a] ?? w.md, d = w[r] ?? w.md;
+  const a = e(s == null ? void 0 : s.space_top, t), r = e(s == null ? void 0 : s.space_bottom, i), o = x[a] ?? x.md, p = x[r] ?? x.md, c = w[a] ?? w.md, l = w[r] ?? w.md;
   return [
     `--sp-top-m:${o}px`,
     `--sp-bot-m:${p}px`,
     `--sp-top-d:${c}px`,
-    `--sp-bot-d:${d}px`
+    `--sp-bot-d:${l}px`
   ];
 }
 const Y = j`
@@ -1138,7 +1138,8 @@ const Y = j`
     overflow: hidden;
     touch-action: pan-y;
     flex: 1 1 auto;
-    min-height: 0;
+    /* Keep the close button accessible on text-only features. */
+    min-height: calc(14px + 38px + 14px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1184,6 +1185,7 @@ const Y = j`
   }
 
   .ip-lb-bar {
+    overflow-y: auto;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -1321,10 +1323,10 @@ const S = class S extends V {
       if (r != null && r.classList.contains("ip-hotspot")) {
         const p = this._activeIndex(t);
         this.updateComplete.then(() => {
-          var d;
-          (d = this.renderRoot.querySelectorAll(
+          var l;
+          (l = this.renderRoot.querySelectorAll(
             ".ip-hotspot"
-          )[p]) == null || d.focus({ preventScroll: !0 });
+          )[p]) == null || l.focus({ preventScroll: !0 });
         });
       }
     }, this._closeZoom = () => {
@@ -1517,7 +1519,7 @@ const S = class S extends V {
     ), o = this._pickValue(e.hotspot_size, "medium"), p = this._pickValue(
       e.detail_image_aspect,
       "4/3"
-    ), c = this._pickValue(e.card_size, "medium"), d = this._pickValue(
+    ), c = this._pickValue(e.card_size, "medium"), l = this._pickValue(
       e.detail_media_width,
       "medium"
     ), u = this._pickValue(e.content_align, "start"), b = this._pickValue(e.nav_style, "pills"), g = !!e.reverse_layout, M = e.enable_pulse !== !1, E = e.show_pills !== !1, A = !!e.enable_zoom, O = !!e.fade_stage_edges, D = e.enable_entrance_anim !== !1 ? this._animState : "in", T = this._buildHostStyle(e, p), _ = this.localizedString(e.eyebrow), f = this.localizedString(e.section_title), k = this.localizedString(e.section_subtitle), C = (e.product_image || "").trim(), h = this._hotspots(), v = this._activeIndex(h.length);
@@ -1528,10 +1530,10 @@ const S = class S extends V {
         </p>
       </section>`;
     const L = _ || f || k ? n`<header class="ip-header">
-            ${_ ? n`<p class="ip-eyebrow">${_}</p>` : l}
-            ${f ? n`<h2 class="ip-title">${f}</h2>` : l}
-            ${k ? n`<p class="ip-subtitle">${k}</p>` : l}
-          </header>` : l, $ = h[v];
+            ${_ ? n`<p class="ip-eyebrow">${_}</p>` : d}
+            ${f ? n`<h2 class="ip-title">${f}</h2>` : d}
+            ${k ? n`<p class="ip-subtitle">${k}</p>` : d}
+          </header>` : d, $ = h[v];
     return n`
       <section
         class="ip"
@@ -1541,7 +1543,7 @@ const S = class S extends V {
         data-reverse=${g ? "on" : "off"}
         data-hs=${o}
         data-card-size=${c}
-        data-media-width=${d}
+        data-media-width=${l}
         data-content-align=${u}
         data-pulse=${M ? "on" : "off"}
         data-fade-edges=${O ? "on" : "off"}
@@ -1566,10 +1568,10 @@ const S = class S extends V {
       b,
       A,
       t
-    ) : l}
+    ) : d}
           </div>
         </div>
-        ${A && $ ? this._renderLightbox($, h, v, t) : l}
+        ${A && $ ? this._renderLightbox($, h, v, t) : d}
       </section>
     `;
   }
@@ -1590,19 +1592,19 @@ const S = class S extends V {
                 ${a ? "أضف صورة المنتج" : "Add a product image"}
               </div>`}
           ${e ? t.map((r, o) => {
-      const { x: p, y: c } = this._pos(r, o), d = this.localizedString(r.title) || `${a ? "ميزة" : "Feature"} ${o + 1}`;
+      const { x: p, y: c } = this._pos(r, o), l = this.localizedString(r.title) || `${a ? "ميزة" : "Feature"} ${o + 1}`;
       return n`<button
                   type="button"
                   class="ip-hotspot"
                   data-active=${o === i ? "true" : "false"}
                   style=${`left:${p}%; top:${c}%; --ip-hs-delay:${(0.4 + o * 0.08).toFixed(2)}s`}
                   aria-pressed=${o === i ? "true" : "false"}
-                  aria-label=${d}
+                  aria-label=${l}
                   @click=${() => this._setActive(o)}
                 >
                   ${o + 1}
                 </button>`;
-    }) : l}
+    }) : d}
         </div>
       </div>
     `;
@@ -1612,13 +1614,13 @@ const S = class S extends V {
     const c = this._pickValue(
       (g = this.config) == null ? void 0 : g.detail_image_aspect,
       "4/3"
-    ), d = (e == null ? void 0 : e.image) || "", u = this.localizedString(e == null ? void 0 : e.title), b = this.localizedString(
+    ), l = (e == null ? void 0 : e.image) || "", u = this.localizedString(e == null ? void 0 : e.title), b = this.localizedString(
       e == null ? void 0 : e.description
     );
     return n`
       <aside
         class="ip-details"
-        data-has-media=${d ? "true" : "false"}
+        data-has-media=${l ? "true" : "false"}
         aria-live="polite"
         @touchstart=${this._onTouchStart}
         @touchend=${this._onTouchEnd}
@@ -1626,27 +1628,27 @@ const S = class S extends V {
         <div
           class="ip-detail-media"
           data-aspect=${c}
-          data-empty=${d ? "false" : "true"}
+          data-empty=${l ? "false" : "true"}
         >
-          ${d ? n`<img
+          ${l ? n`<img
                 class="ip-detail-img is-enter"
-                src=${d}
+                src=${l}
                 alt=${u || (p ? "صورة الميزة" : "Feature image")}
                 loading="lazy"
                 draggable="false"
-              />` : l}
-          ${d && o ? n`<button
+              />` : d}
+          ${l && o ? n`<button
                 type="button"
                 class="ip-zoom-btn"
                 aria-label=${p ? "تكبير صورة الميزة" : "Zoom feature image"}
                 @click=${() => this._openZoom()}
               >
                 <span class="ip-zoom-icon">${this._expandIcon()}</span>
-              </button>` : l}
+              </button>` : d}
         </div>
-        ${u ? n`<h3 class="ip-detail-title is-enter">${u}</h3>` : l}
-        ${b ? n`<p class="ip-detail-desc is-enter">${b}</p>` : l}
-        ${a && t.length > 1 ? r === "controls" ? this._renderControlsBar(t, i, p) : this._renderPills(t, i, p) : l}
+        ${u ? n`<h3 class="ip-detail-title is-enter">${u}</h3>` : d}
+        ${b ? n`<p class="ip-detail-desc is-enter">${b}</p>` : d}
+        ${a && t.length > 1 ? r === "controls" ? this._renderControlsBar(t, i, p) : this._renderPills(t, i, p) : d}
       </aside>
     `;
   }
@@ -1725,7 +1727,7 @@ const S = class S extends V {
               src=${r}
               alt=${o || (a ? "صورة الميزة" : "Feature image")}
               draggable="false"
-            />` : l}
+            />` : d}
         <button
           type="button"
           class="ip-lb-close"
@@ -1741,8 +1743,8 @@ const S = class S extends V {
         @touchend=${this._onTouchEnd}
       >
         <div class="ip-lb-copy">
-          ${o ? n`<h3 class="ip-lb-title">${o}</h3>` : l}
-          ${p ? n`<p class="ip-lb-desc">${p}</p>` : l}
+          ${o ? n`<h3 class="ip-lb-title">${o}</h3>` : d}
+          ${p ? n`<p class="ip-lb-desc">${p}</p>` : d}
         </div>
         ${t.length > 1 ? n`<div class="ip-lb-nav">
               <div class="ip-counter" aria-hidden="true">
@@ -1770,7 +1772,7 @@ const S = class S extends V {
                   ${this._nextIcon(a)}
                 </button>
               </div>
-            </div>` : l}
+            </div>` : d}
       </div>
     </dialog>`;
   }

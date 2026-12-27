@@ -1060,7 +1060,8 @@ export const interactiveProductStyles = css`
     overflow: hidden;
     touch-action: pan-y;
     flex: 1 1 auto;
-    min-height: 0;
+    /* Keep the close button accessible on text-only features. */
+    min-height: calc(14px + 38px + 14px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1106,6 +1107,7 @@ export const interactiveProductStyles = css`
   }
 
   .ip-lb-bar {
+    overflow-y: auto;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
