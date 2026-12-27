@@ -1,18 +1,18 @@
-import { LitElement as N, css as E, html as o, nothing as c } from "lit";
-import { property as P, state as T } from "lit/decorators.js";
-function D(s, e) {
+import { LitElement as N, css as j, html as n, nothing as l } from "lit";
+import { property as P, state as z } from "lit/decorators.js";
+function R(s, e) {
   if (typeof s == "string") return s;
   if (!s || typeof s != "object") return "";
-  const i = s[e] || s.ar || s.en || "";
-  return typeof i == "string" ? i.trim() : "";
+  const t = s[e] || s.ar || s.en || "";
+  return typeof t == "string" ? t.trim() : "";
 }
-function O() {
+function B() {
   return (document.documentElement.lang || "ar").toLowerCase().startsWith("en") ? "en" : "ar";
 }
-function A(s) {
+function I(s) {
   return s.replace(/[٠-٩]/g, (e) => String(e.charCodeAt(0) - 1632)).replace(/[۰-۹]/g, (e) => String(e.charCodeAt(0) - 1776));
 }
-class L extends N {
+class V extends N {
   /**
    * Twilight transform injects `Component.registerSallaComponent(...)`.
    * Statics inherit, so `this` is the concrete component. The polling
@@ -20,65 +20,65 @@ class L extends N {
    * component file executes.
    */
   static registerSallaComponent(e) {
-    const i = String(e || "").trim(), t = i.toLowerCase().replace(/[^a-z0-9._-]/g, "-"), a = t.includes("-") ? t : `salla-${t || "component"}`, r = () => `${a}-${Math.random().toString(36).substring(2, 8)}`, n = () => {
-      var l;
-      const p = (l = window.Salla) == null ? void 0 : l.bundles;
-      return p && typeof p.registerComponent == "function" ? (p.registerComponent(i, {
+    const t = String(e || "").trim(), i = t.toLowerCase().replace(/[^a-z0-9._-]/g, "-"), a = i.includes("-") ? i : `salla-${i || "component"}`, r = () => `${a}-${Math.random().toString(36).substring(2, 8)}`, o = () => {
+      var d;
+      const c = (d = window.Salla) == null ? void 0 : d.bundles;
+      return c && typeof c.registerComponent == "function" ? (c.registerComponent(t, {
         component: this,
         dynamicTagName: r()
       }), !0) : !1;
     };
-    if (n()) return;
-    const d = window.setInterval(() => {
-      n() && window.clearInterval(d);
+    if (o()) return;
+    const p = window.setInterval(() => {
+      o() && window.clearInterval(p);
     }, 100);
-    window.setTimeout(() => window.clearInterval(d), 5e3);
+    window.setTimeout(() => window.clearInterval(p), 5e3);
   }
   /** Resolved document language. */
   _lang() {
-    return O();
+    return B();
   }
   /** Pull the store-language string out of a Salla multilanguage value. */
   localizedString(e) {
-    return D(e, this._lang());
+    return R(e, this._lang());
   }
   /** Dropdown-list values from settings may come as [{ label, value }]. */
-  _pickValue(e, i) {
+  _pickValue(e, t) {
     if (typeof e == "string" && e) return e;
     if (Array.isArray(e) && e.length > 0) {
-      const t = e[0];
-      if (t && typeof t.value == "string" && t.value)
-        return t.value;
+      const i = e[0];
+      if (i && typeof i.value == "string" && i.value)
+        return i.value;
     }
-    return i;
+    return t;
   }
   /** See module-level toLatinDigits; exposed for subclasses. */
   _toLatinDigits(e) {
-    return A(e);
+    return I(e);
   }
   /** Coerce a config number that may arrive as a string (Arabic-Indic
       digits included) or as a [{ value }] dropdown selection. */
-  _num(e, i) {
+  _num(e, t) {
     if (typeof e == "number" && !Number.isNaN(e)) return e;
     if (typeof e == "string" && e.trim() !== "") {
-      const t = Number(A(e.trim()));
-      if (!Number.isNaN(t)) return t;
+      const i = Number(I(e.trim()));
+      if (!Number.isNaN(i)) return i;
     }
     if (Array.isArray(e) && e.length > 0) {
-      const t = e[0];
-      if ((t == null ? void 0 : t.value) !== void 0) return this._num(t.value, i);
+      const i = e[0];
+      if ((i == null ? void 0 : i.value) !== void 0) return this._num(i.value, t);
     }
-    return i;
+    return t;
   }
 }
-const b = {
+const x = {
   none: 0,
   xs: 12,
   sm: 24,
   md: 40,
   lg: 56,
   xl: 72
-}, v = {
+}, w = {
   none: 0,
   xs: 20,
   sm: 32,
@@ -86,16 +86,16 @@ const b = {
   lg: 96,
   xl: 128
 };
-function j(s, e, i = "md", t = "md") {
-  const a = e(s == null ? void 0 : s.space_top, i), r = e(s == null ? void 0 : s.space_bottom, t), n = b[a] ?? b.md, d = b[r] ?? b.md, p = v[a] ?? v.md, l = v[r] ?? v.md;
+function F(s, e, t = "md", i = "md") {
+  const a = e(s == null ? void 0 : s.space_top, t), r = e(s == null ? void 0 : s.space_bottom, i), o = x[a] ?? x.md, p = x[r] ?? x.md, c = w[a] ?? w.md, d = w[r] ?? w.md;
   return [
-    `--sp-top-m:${n}px`,
-    `--sp-bot-m:${d}px`,
-    `--sp-top-d:${p}px`,
-    `--sp-bot-d:${l}px`
+    `--sp-top-m:${o}px`,
+    `--sp-bot-m:${p}px`,
+    `--sp-top-d:${c}px`,
+    `--sp-bot-d:${d}px`
   ];
 }
-const V = E`
+const Y = j`
   :host {
     display: block;
     font-family: inherit;
@@ -158,7 +158,7 @@ const V = E`
   }
 
   /* ============================================================
-     SECTION + HEADER
+     SECTION + SHELL + HEADER
      ============================================================ */
   .ip {
     width: 100%;
@@ -173,9 +173,14 @@ const V = E`
     overflow: hidden;
   }
 
+  .ip-shell {
+    max-width: 1280px;
+    margin-inline: auto;
+  }
+
   .ip-header {
     max-width: 720px;
-    margin: 0 auto clamp(1.75rem, 4vw, 2.75rem);
+    margin: 0 auto clamp(1.5rem, 4vw, 2.75rem);
     text-align: center;
   }
 
@@ -195,7 +200,7 @@ const V = E`
     color: var(--ip-title);
     font-size: clamp(1.5rem, 4.5vw, 2.4rem);
     font-weight: 800;
-    line-height: 1.2;
+    line-height: 1.25;
     letter-spacing: -0.01em;
   }
   .ip-title::after {
@@ -223,6 +228,14 @@ const V = E`
     line-height: 1.7;
   }
 
+  /* Side-header style keeps a cleaner editorial header without the bottom underline. */
+  .ip[data-header-layout="side"] .ip-title::after {
+    display: none;
+  }
+  .ip[data-header-layout="side"] .ip-subtitle {
+    margin-top: 0.55rem;
+  }
+
   .ip-empty {
     margin: 0;
     text-align: center;
@@ -232,18 +245,20 @@ const V = E`
   }
 
   /* ============================================================
-     CONTENT LAYOUT (mobile: stacked → desktop: row)
+     CONTENT LAYOUT (mobile: stacked → desktop: row / side-header grid)
      ============================================================ */
   .ip-content {
     display: flex;
     flex-direction: column;
-    /* Mobile: zero base gap — the card is then pulled up under the product (see
-       .ip-details margin-top) to create the overlap. A real gap is restored on
-       desktop where the two sit side by side. */
+    /* Mobile stacked: zero base gap — the card is then pulled up under the
+       product (see .ip-details margin-top) to create the overlap. */
     gap: 0;
-    max-width: 1280px;
-    margin-inline: auto;
     align-items: stretch;
+  }
+
+  /* Compact mobile layout separates the stage and card cleanly with no overlap. */
+  .ip[data-mobile-card="compact"] .ip-content {
+    gap: 1rem;
   }
 
   @media (min-width: 768px) {
@@ -254,6 +269,85 @@ const V = E`
     }
     .ip-content[data-reverse="on"] {
       flex-direction: row-reverse;
+    }
+
+    /* Side-header desktop layout: stage spans full height on one side, header
+       sits directly above the detail card on the opposite side. */
+    .ip[data-header-layout="side"] .ip-shell {
+      --ip-side-col: clamp(340px, 34vw, 450px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) var(--ip-side-col);
+      grid-template-rows: 1fr auto auto 1fr;
+      column-gap: clamp(2rem, 4.5vw, 4.5rem);
+      align-items: center;
+    }
+    .ip[data-header-layout="side"][data-card-size="small"] .ip-shell {
+      --ip-side-col: clamp(300px, 28vw, 360px);
+    }
+    .ip[data-header-layout="side"][data-card-size="large"] .ip-shell {
+      --ip-side-col: clamp(400px, 40vw, 540px);
+    }
+    .ip[data-header-layout="side"][data-reverse="on"] .ip-shell {
+      grid-template-columns: var(--ip-side-col) minmax(0, 1.2fr);
+    }
+
+    .ip[data-header-layout="side"] .ip-content {
+      display: contents;
+    }
+    .ip[data-header-layout="side"] .ip-stage-wrap {
+      grid-column: 1;
+      grid-row: 1 / 5;
+      align-self: center;
+    }
+    .ip[data-header-layout="side"] .ip-header {
+      grid-column: 2;
+      grid-row: 2;
+      max-width: none;
+      width: 100%;
+      margin: 0 0 clamp(1.25rem, 2.5vw, 1.85rem);
+      text-align: start;
+    }
+    .ip[data-header-layout="side"] .ip-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--ip-subtitle);
+      letter-spacing: 2.2px;
+      margin-bottom: 0.55rem;
+    }
+    .ip[data-header-layout="side"] .ip-eyebrow::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 26px;
+      height: 3px;
+      border-radius: 3px;
+      background: var(--ip-accent);
+    }
+    .ip[data-header-layout="side"] .ip-title {
+      display: block;
+      font-size: clamp(1.9rem, 3.2vw, 2.9rem);
+      line-height: 1.28;
+    }
+    .ip[data-header-layout="side"] .ip-subtitle {
+      margin: 0.5rem 0 0;
+      max-width: none;
+    }
+    .ip[data-header-layout="side"] .ip-details {
+      grid-column: 2;
+      grid-row: 3;
+      position: relative;
+      top: 0;
+      width: 100%;
+      max-width: none;
+      align-self: start;
+    }
+    /* Reversed side-header swaps columns cleanly. */
+    .ip[data-header-layout="side"][data-reverse="on"] .ip-stage-wrap {
+      grid-column: 2;
+    }
+    .ip[data-header-layout="side"][data-reverse="on"] .ip-header,
+    .ip[data-header-layout="side"][data-reverse="on"] .ip-details {
+      grid-column: 1;
     }
   }
 
@@ -286,6 +380,7 @@ const V = E`
     --ip-hs: 34px;
     box-shadow: var(--ip-stage-shadow);
     line-height: 0; /* kill descender gap under the inline image */
+    touch-action: pan-y;
   }
 
   .ip[data-hs="small"] .ip-stage {
@@ -313,6 +408,32 @@ const V = E`
     border-radius: var(--ip-radius);
     user-select: none;
     -webkit-user-drag: none;
+  }
+
+  /* Soft edge mask for product photos whose background closely matches the section. */
+  .ip[data-fade-edges="on"] .ip-stage {
+    box-shadow: none;
+  }
+  .ip[data-fade-edges="on"] .ip-img {
+    border-radius: 0;
+    -webkit-mask-image: linear-gradient(
+        90deg,
+        transparent,
+        #000 10%,
+        #000 90%,
+        transparent
+      ),
+      linear-gradient(180deg, transparent, #000 2%, #000 98%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(
+        90deg,
+        transparent,
+        #000 10%,
+        #000 90%,
+        transparent
+      ),
+      linear-gradient(180deg, transparent, #000 2%, #000 98%, transparent);
+    mask-composite: intersect;
   }
 
   .ip-stage-empty {
@@ -415,14 +536,14 @@ const V = E`
   .ip-details {
     /* Size-tier-driven: padding + desktop max-width. "medium" = base. */
     --ip-card-pad: clamp(1.25rem, 4vw, 1.75rem);
-    /* Mobile only: the product image overlaps the top of the card. The card is
-       pulled up under the product (margin-top), then its content is padded down
-       so it clears the overlapping image. Both neutralised on desktop, where the
-       card sits beside the image. */
+    /* Mobile stacked only: the product image overlaps the top of the card. The
+       card is pulled up under the product (margin-top), then its content is
+       padded down so it clears the overlapping image. Both neutralised on
+       desktop and in compact mobile layout. */
     --ip-overlap: clamp(2rem, 9vw, 3.25rem);
     --ip-card-pad-top: calc(var(--ip-card-pad) + var(--ip-overlap));
     --ip-card-max: 430px;
-    /* Feature-image width inside the card; "large" (default) is inset, not 100%. */
+    /* Feature-image width inside the card; "large" is inset (88%), "full" is edge-to-edge. */
     --ip-media-width: 88%;
     width: 100%;
     /* Below the product, which overlaps it from above. */
@@ -435,14 +556,19 @@ const V = E`
     margin-top: calc(-1 * var(--ip-overlap));
     padding: var(--ip-card-pad);
     padding-top: var(--ip-card-pad-top);
+    touch-action: pan-y;
+  }
+
+  /* Clip full-bleed header media cleanly to the card's rounded corners. */
+  .ip[data-card-size="small"] .ip-details,
+  .ip[data-media-width="full"] .ip-details {
+    overflow: hidden;
   }
 
   /* Card size tiers (mobile values; desktop refined below). */
   .ip[data-card-size="small"] .ip-details {
     --ip-card-pad: clamp(0.85rem, 3vw, 1.1rem);
     --ip-card-max: 340px;
-    /* Clip the full-bleed image header to the card's rounded corners. */
-    overflow: hidden;
   }
   .ip[data-card-size="large"] .ip-details {
     --ip-card-pad: clamp(1.5rem, 5vw, 2.25rem);
@@ -457,27 +583,8 @@ const V = E`
     --ip-media-width: 50%;
   }
 
-  @media (min-width: 768px) {
-    .ip-details {
-      --ip-card-pad: clamp(1.5rem, 2.4vw, 2.25rem);
-      flex: 0.85;
-      max-width: var(--ip-card-max);
-      position: sticky;
-      top: 32px;
-      align-self: flex-start;
-      /* No overlap on desktop: card sits beside the image with uniform padding. */
-      margin-top: 0;
-      padding: var(--ip-card-pad);
-    }
-    .ip[data-card-size="small"] .ip-details {
-      --ip-card-pad: clamp(1rem, 1.6vw, 1.35rem);
-    }
-    .ip[data-card-size="large"] .ip-details {
-      --ip-card-pad: clamp(1.75rem, 2.8vw, 2.6rem);
-    }
-  }
-
   .ip-detail-media {
+    position: relative;
     width: 100%;
     /* Capped by the chosen feature-image width; a narrowed image is always
        horizontally centered inside the card, regardless of content alignment. */
@@ -504,16 +611,19 @@ const V = E`
     width: 100%;
     height: 100%;
     object-fit: cover;
+    user-select: none;
+    -webkit-user-drag: none;
   }
 
-  /* Small card: the feature image becomes a full-bleed header that sits flush on
-     top of the card (negative margins cancel the card padding) — no gap. Only
-     when the image is at full width; a narrowed image stays contained + aligned. */
+  /* Full-bleed feature media: sits flush on the top & sides of the card.
+     Applies whenever media-width="full" (any card size), and also preserves
+     legacy small-card + large-media behaviour. */
+  .ip[data-media-width="full"] .ip-detail-media,
   .ip[data-card-size="small"][data-media-width="large"] .ip-detail-media {
     width: auto;
     max-width: none;
-    /* Cancel only the normal padding (not the overlap) so the full-bleed header
-       begins just below the overlapping product, edge-to-edge. */
+    /* Cancel only the normal padding (not mobile overlap) so the full-bleed
+       header begins cleanly at the top edge (or below mobile overlap). */
     margin-top: calc(-1 * var(--ip-card-pad));
     margin-inline: calc(-1 * var(--ip-card-pad));
     margin-bottom: var(--ip-card-pad);
@@ -521,7 +631,212 @@ const V = E`
   }
 
   /* ------------------------------------------------------------
-     Content alignment (title, description, narrowed image, pills)
+     Compact horizontal mobile card (< 768px only)
+     ------------------------------------------------------------ */
+  .ip[data-mobile-card="compact"] .ip-details {
+    margin-top: 0;
+    padding: 0.9rem;
+    display: grid;
+    grid-template-columns: clamp(86px, 26vw, 132px) minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    column-gap: 0.95rem;
+    align-items: center;
+  }
+  .ip[data-mobile-card="compact"] .ip-details[data-has-media="false"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ip[data-mobile-card="compact"] .ip-detail-media {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 1 / 1;
+    margin: 0;
+    border-radius: calc(var(--ip-radius) - 7px);
+  }
+  .ip[data-mobile-card="compact"] .ip-detail-media[data-aspect="natural"] .ip-detail-img {
+    height: 100%;
+  }
+  .ip[data-mobile-card="compact"] .ip-detail-title,
+  .ip[data-mobile-card="compact"] .ip-detail-desc {
+    grid-column: 2;
+  }
+  .ip[data-mobile-card="compact"] .ip-details[data-has-media="false"] .ip-detail-title,
+  .ip[data-mobile-card="compact"] .ip-details[data-has-media="false"] .ip-detail-desc {
+    grid-column: 1;
+  }
+  .ip[data-mobile-card="compact"] .ip-detail-title {
+    align-self: end;
+    font-size: clamp(0.95rem, 4vw, 1.15rem);
+    margin: 0 0 0.25rem;
+    line-height: 1.4;
+  }
+  .ip[data-mobile-card="compact"] .ip-detail-desc {
+    align-self: start;
+    font-size: clamp(0.8rem, 3.2vw, 0.9rem);
+    line-height: 1.65;
+    min-height: 0;
+  }
+  .ip[data-mobile-card="compact"] .ip-pills,
+  .ip[data-mobile-card="compact"] .ip-controls {
+    grid-column: 1 / -1;
+    margin-top: 0.9rem;
+  }
+
+  /* Restore normal vertical card layout on desktop (>= 768px). */
+  @media (min-width: 768px) {
+    .ip-details {
+      --ip-card-pad: clamp(1.5rem, 2.4vw, 2.25rem);
+      flex: 0.85;
+      max-width: var(--ip-card-max);
+      position: sticky;
+      top: 32px;
+      align-self: flex-start;
+      /* No overlap on desktop: card sits beside the image with uniform padding. */
+      margin-top: 0;
+      padding: var(--ip-card-pad);
+    }
+    .ip[data-card-size="small"] .ip-details {
+      --ip-card-pad: clamp(1rem, 1.6vw, 1.35rem);
+    }
+    .ip[data-card-size="large"] .ip-details {
+      --ip-card-pad: clamp(1.75rem, 2.8vw, 2.6rem);
+    }
+
+    /* Reset compact mobile overrides on desktop. */
+    .ip[data-mobile-card="compact"] .ip-details {
+      display: block;
+      padding: var(--ip-card-pad);
+    }
+    .ip[data-mobile-card="compact"] .ip-detail-media {
+      width: 100%;
+      max-width: var(--ip-media-width);
+      aspect-ratio: var(--ip-detail-aspect);
+      margin-inline: auto;
+      margin-bottom: 1.25rem;
+      border-radius: calc(var(--ip-radius) - 6px);
+    }
+    .ip[data-mobile-card="compact"] .ip-detail-media[data-aspect="natural"] {
+      aspect-ratio: auto;
+    }
+    .ip[data-mobile-card="compact"] .ip-detail-media[data-aspect="natural"] .ip-detail-img {
+      height: auto;
+    }
+    .ip[data-mobile-card="compact"][data-media-width="full"] .ip-detail-media,
+    .ip[data-mobile-card="compact"][data-card-size="small"][data-media-width="large"] .ip-detail-media {
+      width: auto;
+      max-width: none;
+      margin-top: calc(-1 * var(--ip-card-pad));
+      margin-inline: calc(-1 * var(--ip-card-pad));
+      margin-bottom: var(--ip-card-pad);
+      border-radius: 0;
+    }
+    .ip[data-mobile-card="compact"] .ip-detail-title {
+      font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+      margin: 0 0 0.7rem;
+      line-height: 1.4;
+    }
+    .ip[data-mobile-card="compact"][data-card-size="small"] .ip-detail-title {
+      font-size: clamp(1.05rem, 2.2vw, 1.22rem);
+      margin-bottom: 0.5rem;
+    }
+    .ip[data-mobile-card="compact"][data-card-size="large"] .ip-detail-title {
+      font-size: clamp(1.3rem, 3vw, 1.7rem);
+    }
+    .ip[data-mobile-card="compact"] .ip-detail-desc {
+      font-size: clamp(0.95rem, 1.8vw, 1.02rem);
+      line-height: 1.85;
+      min-height: 3.6em;
+    }
+    .ip[data-mobile-card="compact"][data-card-size="small"] .ip-detail-desc {
+      font-size: clamp(0.9rem, 1.6vw, 0.96rem);
+      line-height: 1.7;
+    }
+    .ip[data-mobile-card="compact"][data-card-size="large"] .ip-detail-desc {
+      font-size: clamp(1rem, 2vw, 1.12rem);
+    }
+    .ip[data-mobile-card="compact"] .ip-pills,
+    .ip[data-mobile-card="compact"] .ip-controls {
+      margin-top: 1.5rem;
+    }
+  }
+
+  /* ------------------------------------------------------------
+     Zoom trigger button on detail media
+     ------------------------------------------------------------ */
+  .ip-zoom-btn {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0.65rem;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    border-radius: inherit;
+  }
+  .ip-zoom-btn:focus-visible {
+    outline: 3px solid var(--ip-accent);
+    outline-offset: -3px;
+  }
+  .ip-zoom-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(16, 18, 22, 0.48);
+    border: 1px solid rgba(255, 255, 255, 0.36);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transition: background 0.2s var(--ip-ease), transform 0.2s var(--ip-ease);
+  }
+  .ip-zoom-btn:hover .ip-zoom-icon {
+    background: rgba(16, 18, 22, 0.78);
+    transform: scale(1.06);
+  }
+  .ip-zoom-icon svg {
+    width: 15px;
+    height: 15px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ip[data-mobile-card="compact"] .ip-zoom-btn {
+    padding: 0.35rem;
+  }
+  .ip[data-mobile-card="compact"] .ip-zoom-icon {
+    width: 26px;
+    height: 26px;
+  }
+  .ip[data-mobile-card="compact"] .ip-zoom-icon svg {
+    width: 13px;
+    height: 13px;
+  }
+  @media (min-width: 768px) {
+    .ip[data-mobile-card="compact"] .ip-zoom-btn {
+      padding: 0.8rem;
+    }
+    .ip[data-mobile-card="compact"] .ip-zoom-icon {
+      width: 34px;
+      height: 34px;
+    }
+    .ip[data-mobile-card="compact"] .ip-zoom-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  /* ------------------------------------------------------------
+     Content alignment (title, description, pills)
      ------------------------------------------------------------ */
   .ip[data-content-align="center"] .ip-details {
     text-align: center;
@@ -552,6 +867,12 @@ const V = E`
     font-size: clamp(0.95rem, 1.8vw, 1.02rem);
     line-height: 1.85;
   }
+  @media (min-width: 768px) {
+    /* Stabilize card height across descriptions of varying length. */
+    .ip-detail-desc {
+      min-height: 3.6em;
+    }
+  }
 
   /* Type scale per card size. */
   .ip[data-card-size="small"] .ip-detail-title {
@@ -569,16 +890,28 @@ const V = E`
     font-size: clamp(1rem, 2vw, 1.12rem);
   }
 
-  /* Cross-fade replayed imperatively on selection change. */
-  .ip-detail-img.is-enter,
+  /* Smooth focus-in on image, cross-fade on text when selection changes. */
+  .ip-detail-img.is-enter {
+    animation: ip-focus-in 0.42s var(--ip-ease) both;
+  }
+  @keyframes ip-focus-in {
+    from {
+      opacity: 0.45;
+      transform: scale(1.03);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
   .ip-detail-title.is-enter,
   .ip-detail-desc.is-enter {
-    animation: ip-detail-in 0.4s var(--ip-ease) both;
+    animation: ip-detail-in 0.38s var(--ip-ease) both;
   }
   @keyframes ip-detail-in {
     from {
       opacity: 0;
-      transform: translateY(8px);
+      transform: translateY(7px);
     }
     to {
       opacity: 1;
@@ -586,7 +919,7 @@ const V = E`
     }
   }
 
-  /* --- Nav pills --- */
+  /* --- Nav pills (classic numbered circles) --- */
   .ip-pills {
     display: flex;
     flex-wrap: wrap;
@@ -636,6 +969,251 @@ const V = E`
     width: 32px;
     height: 32px;
     font-size: 0.8rem;
+  }
+
+  /* --- Modern Controls Bar (counter + progress track + arrows) --- */
+  .ip-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: 1.4rem;
+  }
+  .ip[data-card-size="small"] .ip-controls {
+    gap: 0.65rem;
+    margin-top: 1.05rem;
+  }
+
+  .ip-counter {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    direction: ltr;
+    font-variant-numeric: tabular-nums;
+    flex: 0 0 auto;
+  }
+  .ip-counter-cur {
+    color: var(--ip-card-title);
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+  .ip-counter-sep,
+  .ip-counter-total {
+    color: var(--ip-card-text);
+    opacity: 0.72;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .ip-track {
+    display: flex;
+    align-items: center;
+    gap: 0.28rem;
+    margin-inline-end: auto;
+    min-width: 0;
+  }
+  .ip-track-seg {
+    flex: 0 1 26px;
+    min-width: 14px;
+    width: 24px;
+    height: 34px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    border-radius: 6px;
+  }
+  .ip-track-seg::before {
+    content: "";
+    width: 100%;
+    height: 3px;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--ip-card-text) 22%, transparent);
+    transition: background 0.2s var(--ip-ease);
+  }
+  .ip-track-seg:hover::before {
+    background: color-mix(in srgb, var(--ip-accent) 55%, transparent);
+  }
+  .ip-track-seg[data-active="true"]::before {
+    background: var(--ip-accent);
+  }
+  .ip-track-seg:focus-visible {
+    outline: 2px solid var(--ip-accent);
+    outline-offset: 2px;
+  }
+
+  .ip-arrows {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex: 0 0 auto;
+  }
+  .ip-arrow {
+    width: 38px;
+    height: 38px;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--ip-card-text) 24%, transparent);
+    background: transparent;
+    color: var(--ip-card-title);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background 0.18s var(--ip-ease), border-color 0.18s var(--ip-ease),
+      color 0.18s var(--ip-ease), transform 0.16s var(--ip-ease);
+  }
+  .ip-arrow svg {
+    width: 17px;
+    height: 17px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ip-arrow:hover {
+    background: var(--ip-card-title);
+    border-color: var(--ip-card-title);
+    color: var(--ip-card-bg);
+  }
+  .ip-arrow:active {
+    transform: scale(0.94);
+  }
+  .ip-arrow:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ip-accent) 38%, transparent);
+  }
+  .ip[data-card-size="small"] .ip-arrow {
+    width: 34px;
+    height: 34px;
+  }
+
+  /* ============================================================
+     ZOOM LIGHTBOX MODAL
+     ============================================================ */
+  .ip-lightbox {
+    padding: 0;
+    border: 1px solid var(--ip-card-border);
+    border-radius: clamp(18px, 3vw, 24px);
+    background: var(--ip-card-bg);
+    color: var(--ip-card-title);
+    width: min(92vw, 760px);
+    max-width: none;
+    max-height: 90dvh;
+    overflow: hidden;
+    box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
+    margin: auto;
+  }
+  .ip-lightbox[open] {
+    display: flex;
+    flex-direction: column;
+    animation: ip-dialog-in 0.24s var(--ip-ease) both;
+  }
+  .ip-lightbox::backdrop {
+    background: rgba(12, 14, 18, 0.62);
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+  }
+  @keyframes ip-dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .ip-lb-media {
+    position: relative;
+    width: 100%;
+    background: color-mix(in srgb, var(--ip-card-text) 10%, var(--ip-card-bg));
+    overflow: hidden;
+    touch-action: pan-y;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ip-lb-img {
+    display: block;
+    width: 100%;
+    max-height: 62dvh;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .ip-lb-close {
+    position: absolute;
+    top: 14px;
+    inset-inline-end: 14px;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(18, 20, 24, 0.65);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transition: background 0.18s var(--ip-ease);
+  }
+  .ip-lb-close:hover {
+    background: rgba(18, 20, 24, 0.9);
+  }
+  .ip-lb-close svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ip-lb-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: clamp(1rem, 3vw, 1.5rem) clamp(1.1rem, 3.5vw, 1.75rem);
+    touch-action: pan-y;
+  }
+  .ip-lb-copy {
+    flex: 1 1 240px;
+    min-width: 0;
+  }
+  .ip-lb-title {
+    margin: 0 0 0.35rem;
+    color: var(--ip-card-title);
+    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .ip-lb-desc {
+    margin: 0;
+    color: var(--ip-card-text);
+    font-size: clamp(0.88rem, 1.6vw, 0.96rem);
+    line-height: 1.7;
+  }
+  .ip-lb-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 0 0 auto;
   }
 
   /* ============================================================
@@ -702,7 +1280,8 @@ const V = E`
     }
     .ip-detail-img.is-enter,
     .ip-detail-title.is-enter,
-    .ip-detail-desc.is-enter {
+    .ip-detail-desc.is-enter,
+    .ip-lightbox[open] {
       animation: none !important;
     }
   }
@@ -713,35 +1292,78 @@ const V = E`
     }
   }
 `;
-var R = Object.defineProperty, $ = (s, e, i, t) => {
-  for (var a = void 0, r = s.length - 1, n; r >= 0; r--)
-    (n = s[r]) && (a = n(e, i, a) || a);
-  return a && R(e, i, a), a;
+var Z = Object.defineProperty, y = (s, e, t, i) => {
+  for (var a = void 0, r = s.length - 1, o; r >= 0; r--)
+    (o = s[r]) && (a = o(e, t, a) || a);
+  return a && Z(e, t, a), a;
 };
-const k = class k extends L {
+const S = class S extends V {
   constructor() {
-    super(...arguments), this._active = 0, this._animState = "ready", this._autoplayTimer = null, this._interactionPaused = !1, this._lastRenderedActive = 0, this._io = null, this._pauseInteraction = () => {
+    super(...arguments), this._active = 0, this._animState = "ready", this._zoomOpen = !1, this._autoplayTimer = null, this._interactionPaused = !1, this._lastRenderedActive = 0, this._io = null, this._swipeStart = null, this._onTouchStart = (e) => {
+      this._swipeStart = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+    }, this._onTouchEnd = (e) => {
+      const t = this._swipeStart;
+      if (this._swipeStart = null, !t || e.changedTouches.length === 0) return;
+      const i = e.changedTouches[0], a = i.clientX - t.x, r = i.clientY - t.y;
+      if (Math.abs(a) > 38 && Math.abs(a) > Math.abs(r) * 1.4) {
+        const o = this._lang() === "en" ? -1 : 1;
+        this._step(a > 0 ? o : -o);
+      }
+    }, this._onKeyDown = (e) => {
+      var o;
+      if (e.altKey || e.ctrlKey || e.metaKey || e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      const t = this._hotspots().length;
+      if (t < 2) return;
+      e.preventDefault();
+      const i = this._lang() !== "en", a = e.key === "ArrowLeft" ? i ? 1 : -1 : i ? -1 : 1;
+      this._step(a);
+      const r = (o = this.shadowRoot) == null ? void 0 : o.activeElement;
+      if (r != null && r.classList.contains("ip-hotspot")) {
+        const p = this._activeIndex(t);
+        this.updateComplete.then(() => {
+          var d;
+          (d = this.renderRoot.querySelectorAll(
+            ".ip-hotspot"
+          )[p]) == null || d.focus({ preventScroll: !0 });
+        });
+      }
+    }, this._closeZoom = () => {
+      const e = this.renderRoot.querySelector(
+        ".ip-lightbox"
+      );
+      e != null && e.open && e.close(), this._zoomOpen = !1, this._resumeInteraction();
+    }, this._onDialogClick = (e) => {
+      const t = e.currentTarget;
+      if (e.target !== t) return;
+      const i = t.getBoundingClientRect();
+      (e.clientX < i.left || e.clientX > i.right || e.clientY < i.top || e.clientY > i.bottom) && this._closeZoom();
+    }, this._onDialogClose = () => {
+      this._zoomOpen && (this._zoomOpen = !1, this._resumeInteraction());
+    }, this._pauseInteraction = () => {
       this._interactionPaused || (this._interactionPaused = !0, this._teardownAutoplay());
     }, this._resumeInteraction = () => {
-      this._interactionPaused && (this._interactionPaused = !1, this._setupAutoplay());
+      this._interactionPaused && (this._zoomOpen || (this._interactionPaused = !1, this._setupAutoplay()));
     };
   }
   // ------------------------------------------------------------
   // Value helpers
   // ------------------------------------------------------------
-  _clampPct(e, i) {
-    const t = this._num(e, i);
-    return Math.max(0, Math.min(100, t));
+  _clampPct(e, t) {
+    const i = this._num(e, t);
+    return Math.max(0, Math.min(100, i));
+  }
+  _pad2(e) {
+    return e < 10 ? `0${e}` : String(e);
   }
   // ------------------------------------------------------------
   // Hotspots
   // ------------------------------------------------------------
   /** Hotspots that carry renderable feature content (image/title/description). */
   _hotspots() {
-    var i;
-    const e = (i = this.config) == null ? void 0 : i.hotspots;
+    var t;
+    const e = (t = this.config) == null ? void 0 : t.hotspots;
     return Array.isArray(e) ? e.filter(
-      (t) => !!t && typeof t == "object" && (!!t.image || !!this.localizedString(t.title) || !!this.localizedString(t.description))
+      (i) => !!i && typeof i == "object" && (!!i.image || !!this.localizedString(i.title) || !!this.localizedString(i.description))
     ) : [];
   }
   /** Clamp the active index against the current hotspot count. */
@@ -749,29 +1371,51 @@ const k = class k extends L {
     return e <= 0 ? 0 : Math.max(0, Math.min(e - 1, this._active));
   }
   /** Resolve a marker position, falling back to a tidy staggered layout. */
-  _pos(e, i) {
-    const t = e.x !== void 0 && e.x !== null && e.x !== "", a = e.y !== void 0 && e.y !== null && e.y !== "", r = 20 + i % 4 * 20, n = 25 + Math.floor(i / 4) * 25;
+  _pos(e, t) {
+    const i = e.x !== void 0 && e.x !== null && e.x !== "", a = e.y !== void 0 && e.y !== null && e.y !== "", r = 20 + t % 4 * 20, o = 25 + Math.floor(t / 4) * 25;
     return {
-      x: this._clampPct(e.x, t ? 50 : r),
-      y: this._clampPct(e.y, a ? 50 : n)
+      x: this._clampPct(e.x, i ? 50 : r),
+      y: this._clampPct(e.y, a ? 50 : o)
     };
   }
   _setActive(e) {
-    const i = this._hotspots().length;
-    if (i === 0) return;
-    const t = Math.max(0, Math.min(i - 1, e));
-    t !== this._active && (this._active = t);
+    const t = this._hotspots().length;
+    if (t === 0) return;
+    const i = Math.max(0, Math.min(t - 1, e));
+    i !== this._active && (this._active = i);
+  }
+  _step(e) {
+    const t = this._hotspots().length;
+    if (t < 2) return;
+    const i = this._activeIndex(t);
+    this._active = (i + e + t) % t;
+  }
+  // ------------------------------------------------------------
+  // Zoom lightbox
+  // ------------------------------------------------------------
+  _openZoom() {
+    this._zoomOpen = !0, this._pauseInteraction(), this.updateComplete.then(() => {
+      const e = this.renderRoot.querySelector(
+        ".ip-lightbox"
+      );
+      if (e && !e.open)
+        try {
+          e.showModal();
+        } catch {
+          e.setAttribute("open", "");
+        }
+    });
   }
   // ------------------------------------------------------------
   // Lifecycle
   // ------------------------------------------------------------
   connectedCallback() {
-    var t;
+    var i;
     super.connectedCallback();
     const e = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
-    ).matches, i = ((t = this.config) == null ? void 0 : t.enable_entrance_anim) === !1;
-    e || i ? this._animState = "in" : requestAnimationFrame(() => {
+    ).matches, t = ((i = this.config) == null ? void 0 : i.enable_entrance_anim) === !1;
+    e || t ? this._animState = "in" : requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         this._animState = "in";
       });
@@ -788,14 +1432,14 @@ const k = class k extends L {
     super.disconnectedCallback(), this._teardownAutoplay(), (e = this._io) == null || e.disconnect(), this._io = null;
   }
   updated(e) {
-    const i = this._activeIndex(this._hotspots().length);
-    i !== this._lastRenderedActive && (this._lastRenderedActive = i, this._replayDetailFade()), this._teardownAutoplay(), this._setupAutoplay();
+    const t = this._activeIndex(this._hotspots().length);
+    t !== this._lastRenderedActive && (this._lastRenderedActive = t, this._replayDetailFade()), this._teardownAutoplay(), this._setupAutoplay();
   }
   _replayDetailFade() {
     const e = [".ip-detail-img", ".ip-detail-title", ".ip-detail-desc"];
-    for (const i of e) {
-      const t = this.renderRoot.querySelector(i);
-      t && (t.classList.remove("is-enter"), t.offsetWidth, t.classList.add("is-enter"));
+    for (const t of e) {
+      const i = this.renderRoot.querySelector(t);
+      i && (i.classList.remove("is-enter"), i.offsetWidth, i.classList.add("is-enter"));
     }
   }
   // ------------------------------------------------------------
@@ -803,24 +1447,54 @@ const k = class k extends L {
   // ------------------------------------------------------------
   _setupAutoplay() {
     const e = this.config || {};
-    if (!e.autoplay || this._interactionPaused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const i = this._hotspots().length;
-    if (i < 2) return;
-    const t = Math.max(2, this._num(this._pickValue(e.autoplay_delay, "5"), 5)) * 1e3;
+    if (!e.autoplay || this._interactionPaused || this._zoomOpen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = this._hotspots().length;
+    if (t < 2) return;
+    const i = Math.max(
+      2,
+      this._num(this._pickValue(e.autoplay_delay, "5"), 5)
+    ) * 1e3;
     this._autoplayTimer = window.setTimeout(() => {
       this._autoplayTimer = null;
-      const a = (this._activeIndex(i) + 1) % i;
+      const a = (this._activeIndex(t) + 1) % t;
       this._active = a;
-    }, t);
+    }, i);
   }
   _teardownAutoplay() {
     this._autoplayTimer && (clearTimeout(this._autoplayTimer), this._autoplayTimer = null);
   }
   // ------------------------------------------------------------
+  // SVG icons (explicit methods so no field-id string literals are interpolated)
+  // ------------------------------------------------------------
+  _expandIcon() {
+    return n`<svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+    </svg>`;
+  }
+  _closeIcon() {
+    return n`<svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M18 6 6 18M6 6l12 12" />
+    </svg>`;
+  }
+  _prevIcon(e) {
+    return e ? n`<svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m9 6 6 6-6 6" />
+        </svg>` : n`<svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m15 6-6 6 6 6" />
+        </svg>`;
+  }
+  _nextIcon(e) {
+    return e ? n`<svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m15 6-6 6 6 6" />
+        </svg>` : n`<svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m9 6 6 6-6 6" />
+        </svg>`;
+  }
+  // ------------------------------------------------------------
   // Host style (CSS custom properties)
   // ------------------------------------------------------------
-  _buildHostStyle(e, i) {
-    const t = i === "natural" ? "4 / 3" : i.replace("/", " / "), a = [
+  _buildHostStyle(e, t) {
+    const i = t === "natural" ? "4 / 3" : t.replace("/", " / "), a = [
       e.bg_color ? `--ip-bg:${e.bg_color}` : "",
       e.title_color ? `--ip-title:${e.title_color}` : "",
       e.subtitle_color ? `--ip-subtitle:${e.subtitle_color}` : "",
@@ -829,140 +1503,292 @@ const k = class k extends L {
       e.card_title_color ? `--ip-card-title:${e.card_title_color}` : "",
       e.card_text_color ? `--ip-card-text:${e.card_text_color}` : "",
       e.marker_bg ? `--ip-marker-bg:${e.marker_bg}` : "",
-      `--ip-detail-aspect:${t}`
+      `--ip-detail-aspect:${i}`
     ];
-    return a.push(...j(e, (r, n) => this._pickValue(r, n))), a.filter(Boolean).join("; ");
+    return a.push(...F(e, (r, o) => this._pickValue(r, o))), a.filter(Boolean).join("; ");
   }
   // ------------------------------------------------------------
   // Render
   // ------------------------------------------------------------
   render() {
-    const e = this.config || {}, i = this._lang() === "ar", t = this._pickValue(e.theme, "light"), a = this._pickValue(e.hotspot_size, "medium"), r = this._pickValue(
+    const e = this.config || {}, t = this._lang() === "ar", i = this._pickValue(e.theme, "light"), a = this._pickValue(e.header_layout, "top"), r = this._pickValue(
+      e.mobile_card_layout,
+      "stacked"
+    ), o = this._pickValue(e.hotspot_size, "medium"), p = this._pickValue(
       e.detail_image_aspect,
       "4/3"
-    ), n = this._pickValue(e.card_size, "medium"), d = this._pickValue(
+    ), c = this._pickValue(e.card_size, "medium"), d = this._pickValue(
       e.detail_media_width,
       "medium"
-    ), p = this._pickValue(e.content_align, "start"), l = !!e.reverse_layout, g = e.enable_pulse !== !1, w = e.show_pills !== !1, C = e.enable_entrance_anim !== !1 ? this._animState : "in", z = this._buildHostStyle(e, r), x = this.localizedString(e.eyebrow), f = this.localizedString(e.section_title), y = this.localizedString(e.section_subtitle), S = (e.product_image || "").trim(), u = this._hotspots(), _ = this._activeIndex(u.length);
-    if (!S && u.length === 0)
-      return o`<section class="ip" data-theme=${t} style=${z}>
+    ), u = this._pickValue(e.content_align, "start"), b = this._pickValue(e.nav_style, "pills"), g = !!e.reverse_layout, M = e.enable_pulse !== !1, E = e.show_pills !== !1, A = !!e.enable_zoom, O = !!e.fade_stage_edges, D = e.enable_entrance_anim !== !1 ? this._animState : "in", T = this._buildHostStyle(e, p), _ = this.localizedString(e.eyebrow), f = this.localizedString(e.section_title), k = this.localizedString(e.section_subtitle), C = (e.product_image || "").trim(), h = this._hotspots(), v = this._activeIndex(h.length);
+    if (!C && h.length === 0)
+      return n`<section class="ip" data-theme=${i} style=${T}>
         <p class="ip-empty">
-          ${i ? "أضف صورة المنتج ومؤشرًا واحدًا على الأقل لعرض هذا القسم." : "Add a product image and at least one hotspot to display this section."}
+          ${t ? "أضف صورة المنتج ومؤشرًا واحدًا على الأقل لعرض هذا القسم." : "Add a product image and at least one hotspot to display this section."}
         </p>
       </section>`;
-    const M = x || f || y ? o`<header class="ip-header">
-            ${x ? o`<p class="ip-eyebrow">${x}</p>` : c}
-            ${f ? o`<h2 class="ip-title">${f}</h2>` : c}
-            ${y ? o`<p class="ip-subtitle">${y}</p>` : c}
-          </header>` : c, I = u[_];
-    return o`
+    const L = _ || f || k ? n`<header class="ip-header">
+            ${_ ? n`<p class="ip-eyebrow">${_}</p>` : l}
+            ${f ? n`<h2 class="ip-title">${f}</h2>` : l}
+            ${k ? n`<p class="ip-subtitle">${k}</p>` : l}
+          </header>` : l, $ = h[v];
+    return n`
       <section
         class="ip"
-        data-theme=${t}
-        data-hs=${a}
-        data-card-size=${n}
+        data-theme=${i}
+        data-header-layout=${a}
+        data-mobile-card=${r}
+        data-reverse=${g ? "on" : "off"}
+        data-hs=${o}
+        data-card-size=${c}
         data-media-width=${d}
-        data-content-align=${p}
-        data-pulse=${g ? "on" : "off"}
-        data-enter=${C}
-        style=${z}
-        aria-label=${f || (i ? "مميزات المنتج" : "Product features")}
+        data-content-align=${u}
+        data-pulse=${M ? "on" : "off"}
+        data-fade-edges=${O ? "on" : "off"}
+        data-enter=${D}
+        style=${T}
+        aria-label=${f || (t ? "مميزات المنتج" : "Product features")}
         @pointerenter=${this._pauseInteraction}
         @pointerleave=${this._resumeInteraction}
         @focusin=${this._pauseInteraction}
         @focusout=${this._resumeInteraction}
+        @keydown=${this._onKeyDown}
       >
-        ${M}
-        <div class="ip-content" data-reverse=${l ? "on" : "off"}>
-          ${this._renderStage(S, u, _, i)}
-          ${u.length ? this._renderDetails(I, u, _, w, i) : c}
+        <div class="ip-shell">
+          ${L}
+          <div class="ip-content" data-reverse=${g ? "on" : "off"}>
+            ${this._renderStage(C, h, v, t)}
+            ${h.length ? this._renderDetails(
+      $,
+      h,
+      v,
+      E,
+      b,
+      A,
+      t
+    ) : l}
+          </div>
         </div>
+        ${A && $ ? this._renderLightbox($, h, v, t) : l}
       </section>
     `;
   }
-  _renderStage(e, i, t, a) {
-    return o`
+  _renderStage(e, t, i, a) {
+    return n`
       <div class="ip-stage-wrap">
-        <div class="ip-stage">
-          ${e ? o`<img
+        <div
+          class="ip-stage"
+          @touchstart=${this._onTouchStart}
+          @touchend=${this._onTouchEnd}
+        >
+          ${e ? n`<img
                 class="ip-img"
                 src=${e}
                 alt=${a ? "صورة المنتج" : "Product image"}
                 draggable="false"
-              />` : o`<div class="ip-stage-empty">
+              />` : n`<div class="ip-stage-empty">
                 ${a ? "أضف صورة المنتج" : "Add a product image"}
               </div>`}
-          ${e ? i.map((r, n) => {
-      const { x: d, y: p } = this._pos(r, n), l = this.localizedString(r.title) || `${a ? "ميزة" : "Feature"} ${n + 1}`;
-      return o`<button
+          ${e ? t.map((r, o) => {
+      const { x: p, y: c } = this._pos(r, o), d = this.localizedString(r.title) || `${a ? "ميزة" : "Feature"} ${o + 1}`;
+      return n`<button
                   type="button"
                   class="ip-hotspot"
-                  data-active=${n === t ? "true" : "false"}
-                  style=${`left:${d}%; top:${p}%; --ip-hs-delay:${(0.4 + n * 0.08).toFixed(2)}s`}
-                  aria-pressed=${n === t ? "true" : "false"}
-                  aria-label=${l}
-                  @click=${() => this._setActive(n)}
+                  data-active=${o === i ? "true" : "false"}
+                  style=${`left:${p}%; top:${c}%; --ip-hs-delay:${(0.4 + o * 0.08).toFixed(2)}s`}
+                  aria-pressed=${o === i ? "true" : "false"}
+                  aria-label=${d}
+                  @click=${() => this._setActive(o)}
                 >
-                  ${n + 1}
+                  ${o + 1}
                 </button>`;
-    }) : c}
+    }) : l}
         </div>
       </div>
     `;
   }
-  _renderDetails(e, i, t, a, r) {
+  _renderDetails(e, t, i, a, r, o, p) {
     var g;
-    const n = this._pickValue(
+    const c = this._pickValue(
       (g = this.config) == null ? void 0 : g.detail_image_aspect,
       "4/3"
-    ), d = (e == null ? void 0 : e.image) || "", p = this.localizedString(e == null ? void 0 : e.title), l = this.localizedString(
+    ), d = (e == null ? void 0 : e.image) || "", u = this.localizedString(e == null ? void 0 : e.title), b = this.localizedString(
       e == null ? void 0 : e.description
     );
-    return o`
-      <aside class="ip-details" aria-live="polite">
+    return n`
+      <aside
+        class="ip-details"
+        data-has-media=${d ? "true" : "false"}
+        aria-live="polite"
+        @touchstart=${this._onTouchStart}
+        @touchend=${this._onTouchEnd}
+      >
         <div
           class="ip-detail-media"
-          data-aspect=${n}
+          data-aspect=${c}
           data-empty=${d ? "false" : "true"}
         >
-          ${d ? o`<img
+          ${d ? n`<img
                 class="ip-detail-img is-enter"
                 src=${d}
-                alt=${p || (r ? "صورة الميزة" : "Feature image")}
+                alt=${u || (p ? "صورة الميزة" : "Feature image")}
                 loading="lazy"
-              />` : c}
+                draggable="false"
+              />` : l}
+          ${d && o ? n`<button
+                type="button"
+                class="ip-zoom-btn"
+                aria-label=${p ? "تكبير صورة الميزة" : "Zoom feature image"}
+                @click=${() => this._openZoom()}
+              >
+                <span class="ip-zoom-icon">${this._expandIcon()}</span>
+              </button>` : l}
         </div>
-        ${p ? o`<h3 class="ip-detail-title is-enter">${p}</h3>` : c}
-        ${l ? o`<p class="ip-detail-desc is-enter">${l}</p>` : c}
-        ${a && i.length > 1 ? o`<div class="ip-pills">
-              ${i.map(
-      (w, h) => o`<button
-                  type="button"
-                  class="ip-pill"
-                  data-active=${h === t ? "true" : "false"}
-                  aria-pressed=${h === t ? "true" : "false"}
-                  aria-label=${this.localizedString(w.title) || `${r ? "ميزة رقم" : "Feature"} ${h + 1}`}
-                  @click=${() => this._setActive(h)}
-                >
-                  ${h + 1}
-                </button>`
-    )}
-            </div>` : c}
+        ${u ? n`<h3 class="ip-detail-title is-enter">${u}</h3>` : l}
+        ${b ? n`<p class="ip-detail-desc is-enter">${b}</p>` : l}
+        ${a && t.length > 1 ? r === "controls" ? this._renderControlsBar(t, i, p) : this._renderPills(t, i, p) : l}
       </aside>
     `;
   }
+  _renderPills(e, t, i) {
+    return n`<div class="ip-pills">
+      ${e.map(
+      (a, r) => n`<button
+          type="button"
+          class="ip-pill"
+          data-active=${r === t ? "true" : "false"}
+          aria-pressed=${r === t ? "true" : "false"}
+          aria-label=${this.localizedString(a.title) || `${i ? "ميزة رقم" : "Feature"} ${r + 1}`}
+          @click=${() => this._setActive(r)}
+        >
+          ${r + 1}
+        </button>`
+    )}
+    </div>`;
+  }
+  _renderControlsBar(e, t, i) {
+    return n`<div class="ip-controls">
+      <div class="ip-counter" aria-hidden="true">
+        <b class="ip-counter-cur">${this._pad2(t + 1)}</b>
+        <span class="ip-counter-sep">/</span>
+        <span class="ip-counter-total">${this._pad2(e.length)}</span>
+      </div>
+      <div class="ip-track">
+        ${e.map(
+      (a, r) => n`<button
+            type="button"
+            class="ip-track-seg"
+            data-active=${r === t ? "true" : "false"}
+            aria-pressed=${r === t ? "true" : "false"}
+            aria-label=${this.localizedString(a.title) || `${i ? "ميزة رقم" : "Feature"} ${r + 1}`}
+            @click=${() => this._setActive(r)}
+          ></button>`
+    )}
+      </div>
+      <div class="ip-arrows">
+        <button
+          type="button"
+          class="ip-arrow"
+          aria-label=${i ? "الميزة السابقة" : "Previous feature"}
+          @click=${() => this._step(-1)}
+        >
+          ${this._prevIcon(i)}
+        </button>
+        <button
+          type="button"
+          class="ip-arrow"
+          aria-label=${i ? "الميزة التالية" : "Next feature"}
+          @click=${() => this._step(1)}
+        >
+          ${this._nextIcon(i)}
+        </button>
+      </div>
+    </div>`;
+  }
+  _renderLightbox(e, t, i, a) {
+    const r = e.image || "", o = this.localizedString(e.title), p = this.localizedString(
+      e.description
+    );
+    return n`<dialog
+      class="ip-lightbox"
+      aria-label=${o || (a ? "معاينة الميزة" : "Feature preview")}
+      @click=${this._onDialogClick}
+      @close=${this._onDialogClose}
+    >
+      <div
+        class="ip-lb-media"
+        @touchstart=${this._onTouchStart}
+        @touchend=${this._onTouchEnd}
+      >
+        ${r ? n`<img
+              class="ip-lb-img"
+              src=${r}
+              alt=${o || (a ? "صورة الميزة" : "Feature image")}
+              draggable="false"
+            />` : l}
+        <button
+          type="button"
+          class="ip-lb-close"
+          aria-label=${a ? "إغلاق" : "Close"}
+          @click=${this._closeZoom}
+        >
+          ${this._closeIcon()}
+        </button>
+      </div>
+      <div
+        class="ip-lb-bar"
+        @touchstart=${this._onTouchStart}
+        @touchend=${this._onTouchEnd}
+      >
+        <div class="ip-lb-copy">
+          ${o ? n`<h3 class="ip-lb-title">${o}</h3>` : l}
+          ${p ? n`<p class="ip-lb-desc">${p}</p>` : l}
+        </div>
+        ${t.length > 1 ? n`<div class="ip-lb-nav">
+              <div class="ip-counter" aria-hidden="true">
+                <b class="ip-counter-cur">${this._pad2(i + 1)}</b>
+                <span class="ip-counter-sep">/</span>
+                <span class="ip-counter-total"
+                  >${this._pad2(t.length)}</span
+                >
+              </div>
+              <div class="ip-arrows">
+                <button
+                  type="button"
+                  class="ip-arrow"
+                  aria-label=${a ? "الميزة السابقة" : "Previous feature"}
+                  @click=${() => this._step(-1)}
+                >
+                  ${this._prevIcon(a)}
+                </button>
+                <button
+                  type="button"
+                  class="ip-arrow"
+                  aria-label=${a ? "الميزة التالية" : "Next feature"}
+                  @click=${() => this._step(1)}
+                >
+                  ${this._nextIcon(a)}
+                </button>
+              </div>
+            </div>` : l}
+      </div>
+    </dialog>`;
+  }
 };
-k.styles = V;
-let m = k;
-$([
+S.styles = Y;
+let m = S;
+y([
   P({ type: Object })
 ], m.prototype, "config");
-$([
-  T()
+y([
+  z()
 ], m.prototype, "_active");
-$([
-  T()
+y([
+  z()
 ], m.prototype, "_animState");
+y([
+  z()
+], m.prototype, "_zoomOpen");
 typeof m < "u" && m.registerSallaComponent("salla-interactive-product");
 export {
   m as default

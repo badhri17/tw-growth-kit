@@ -12,6 +12,9 @@ import type {
   DetailMediaWidth,
   ContentAlign,
   AutoplayDelay,
+  HeaderLayout,
+  NavStyle,
+  MobileCardLayout,
 } from "./types";
 import { interactiveProductStyles } from "./style";
 
@@ -20,22 +23,24 @@ import { interactiveProductStyles } from "./style";
  * Part of the Growth Kit bundle for Salla Twilight.
  *
  * A large product image overlaid with numbered, interactive hotspots. Selecting
- * a hotspot — or one of the numbered nav pills in the detail card — reveals that
- * feature's image, title and description, with a smooth cross-fade and an active
- * highlight on the chosen marker.
+ * a hotspot — or navigating via card controls, swipe gestures, or keyboard
+ * arrows — reveals that feature's image, title and description with a smooth
+ * transition and an active highlight on the chosen marker.
  *
  *   • Editable hotspot positions: each marker is placed by x/y percentage of the
  *     image box (RTL-safe, since the coordinates track the photo, not the text).
  *   • Per-hotspot image + title + description.
+ *   • Top centered or side-aligned desktop header layout.
+ *   • Stacked or compact horizontal mobile card layout.
+ *   • Classic numbered pills or modern controls bar (counter + track + arrows).
+ *   • Optional full-bleed feature media across all card sizes, zoom lightbox,
+ *     and soft stage-edge fade.
  *   • Light/dark palette presets with full colour overrides.
- *   • Optional pulsing markers, nav pills, and auto-cycling.
- *   • Premium motion: staggered entrance + detail cross-fade.
  *
  * RTL-first and mobile-first throughout; respects prefers-reduced-motion.
  */
 export default class GrowthInteractiveProduct extends GrowthElement {
   static styles = interactiveProductStyles;
-
 
   @property({ type: Object })
   config?: InteractiveProductConfig;
@@ -44,24 +49,27 @@ export default class GrowthInteractiveProduct extends GrowthElement {
   @state() private _active = 0;
   /** Entrance gate. */
   @state() private _animState: "ready" | "in" = "ready";
+  /** Zoom lightbox visibility. */
+  @state() private _zoomOpen = false;
 
   private _autoplayTimer: number | null = null;
   private _interactionPaused = false;
   /** Last index the detail card rendered, so we only replay the fade on change. */
   private _lastRenderedActive = 0;
+  private _io: IntersectionObserver | null = null;
+  private _swipeStart: { x: number; y: number } | null = null;
 
   // ------------------------------------------------------------
   // Value helpers
   // ------------------------------------------------------------
 
-
-
-
-
-
   private _clampPct(val: unknown, fallback: number): number {
     const n = this._num(val, fallback);
     return Math.max(0, Math.min(100, n));
+  }
+
+  private _pad2(n: number): string {
+    return n < 10 ? `0${n}` : String(n);
   }
 
   // ------------------------------------------------------------
@@ -108,6 +116,111 @@ export default class GrowthInteractiveProduct extends GrowthElement {
     this._active = next;
   }
 
+  private _step(delta: number) {
+    const total = this._hotspots().length;
+    if (total < 2) return;
+    const cur = this._activeIndex(total);
+    this._active = (cur + delta + total) % total;
+  }
+
+  // ------------------------------------------------------------
+  // Touch swipe & keyboard navigation
+  // ------------------------------------------------------------
+
+  private _onTouchStart = (e: TouchEvent) => {
+    this._swipeStart =
+      e.touches.length === 1
+        ? { x: e.touches[0].clientX, y: e.touches[0].clientY }
+        : null;
+  };
+
+  private _onTouchEnd = (e: TouchEvent) => {
+    const start = this._swipeStart;
+    this._swipeStart = null;
+    if (!start || e.changedTouches.length === 0) return;
+    const touch = e.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      // RTL: dragging right-to-left retreats or dragging left-to-right advances.
+      const dir = this._lang() === "en" ? -1 : 1;
+      this._step(dx > 0 ? dir : -dir);
+    }
+  };
+
+  private _onKeyDown = (e: KeyboardEvent) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    const total = this._hotspots().length;
+    if (total < 2) return;
+    e.preventDefault();
+    const isRtl = this._lang() !== "en";
+    const delta =
+      e.key === "ArrowLeft" ? (isRtl ? 1 : -1) : isRtl ? -1 : 1;
+    this._step(delta);
+
+    // Keep keyboard focus synchronized when stepping from a hotspot marker.
+    const focused = this.shadowRoot?.activeElement as HTMLElement | null;
+    if (focused?.classList.contains("ip-hotspot")) {
+      const nextIdx = this._activeIndex(total);
+      void this.updateComplete.then(() => {
+        const markers = this.renderRoot.querySelectorAll<HTMLButtonElement>(
+          ".ip-hotspot"
+        );
+        markers[nextIdx]?.focus({ preventScroll: true });
+      });
+    }
+  };
+
+  // ------------------------------------------------------------
+  // Zoom lightbox
+  // ------------------------------------------------------------
+
+  private _openZoom() {
+    this._zoomOpen = true;
+    this._pauseInteraction();
+    void this.updateComplete.then(() => {
+      const dlg = this.renderRoot.querySelector<HTMLDialogElement>(
+        ".ip-lightbox"
+      );
+      if (dlg && !dlg.open) {
+        try {
+          dlg.showModal();
+        } catch {
+          dlg.setAttribute("open", "");
+        }
+      }
+    });
+  }
+
+  private _closeZoom = () => {
+    const dlg = this.renderRoot.querySelector<HTMLDialogElement>(
+      ".ip-lightbox"
+    );
+    if (dlg?.open) dlg.close();
+    this._zoomOpen = false;
+    this._resumeInteraction();
+  };
+
+  private _onDialogClick = (e: MouseEvent) => {
+    const dlg = e.currentTarget as HTMLDialogElement;
+    if (e.target !== dlg) return;
+    const rect = dlg.getBoundingClientRect();
+    const outside =
+      e.clientX < rect.left ||
+      e.clientX > rect.right ||
+      e.clientY < rect.top ||
+      e.clientY > rect.bottom;
+    if (outside) this._closeZoom();
+  };
+
+  private _onDialogClose = () => {
+    if (this._zoomOpen) {
+      this._zoomOpen = false;
+      this._resumeInteraction();
+    }
+  };
+
   // ------------------------------------------------------------
   // Lifecycle
   // ------------------------------------------------------------
@@ -144,8 +257,6 @@ export default class GrowthInteractiveProduct extends GrowthElement {
       this._io.observe(this);
     }
   }
-
-  private _io: IntersectionObserver | null = null;
 
   disconnectedCallback() {
     super.disconnectedCallback();
@@ -185,14 +296,16 @@ export default class GrowthInteractiveProduct extends GrowthElement {
   private _setupAutoplay() {
     const c = this.config || {};
     if (!c.autoplay) return;
-    if (this._interactionPaused) return;
+    if (this._interactionPaused || this._zoomOpen) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const total = this._hotspots().length;
     if (total < 2) return;
 
     const delay =
-      Math.max(2, this._num(this._pickValue<AutoplayDelay>(c.autoplay_delay, "5"), 5)) *
-      1000;
+      Math.max(
+        2,
+        this._num(this._pickValue<AutoplayDelay>(c.autoplay_delay, "5"), 5)
+      ) * 1000;
     this._autoplayTimer = window.setTimeout(() => {
       this._autoplayTimer = null;
       const next = (this._activeIndex(total) + 1) % total;
@@ -215,9 +328,46 @@ export default class GrowthInteractiveProduct extends GrowthElement {
 
   private _resumeInteraction = () => {
     if (!this._interactionPaused) return;
+    if (this._zoomOpen) return;
     this._interactionPaused = false;
     this._setupAutoplay();
   };
+
+  // ------------------------------------------------------------
+  // SVG icons (explicit methods so no field-id string literals are interpolated)
+  // ------------------------------------------------------------
+
+  private _expandIcon() {
+    return html`<svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+    </svg>`;
+  }
+
+  private _closeIcon() {
+    return html`<svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M18 6 6 18M6 6l12 12" />
+    </svg>`;
+  }
+
+  private _prevIcon(ar: boolean) {
+    return ar
+      ? html`<svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m9 6 6 6-6 6" />
+        </svg>`
+      : html`<svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m15 6-6 6 6 6" />
+        </svg>`;
+  }
+
+  private _nextIcon(ar: boolean) {
+    return ar
+      ? html`<svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m15 6-6 6 6 6" />
+        </svg>`
+      : html`<svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m9 6 6 6-6 6" />
+        </svg>`;
+  }
 
   // ------------------------------------------------------------
   // Host style (CSS custom properties)
@@ -254,6 +404,11 @@ export default class GrowthInteractiveProduct extends GrowthElement {
     const ar = this._lang() === "ar";
 
     const theme = this._pickValue<InteractiveTheme>(c.theme, "light");
+    const headerLayout = this._pickValue<HeaderLayout>(c.header_layout, "top");
+    const mobileCardLayout = this._pickValue<MobileCardLayout>(
+      c.mobile_card_layout,
+      "stacked"
+    );
     const hsSize = this._pickValue<HotspotSize>(c.hotspot_size, "medium");
     const detailAspect = this._pickValue<DetailImageAspect>(
       c.detail_image_aspect,
@@ -265,9 +420,12 @@ export default class GrowthInteractiveProduct extends GrowthElement {
       "medium"
     );
     const contentAlign = this._pickValue<ContentAlign>(c.content_align, "start");
+    const navStyle = this._pickValue<NavStyle>(c.nav_style, "pills");
     const reverse = !!c.reverse_layout;
     const pulse = c.enable_pulse !== false;
-    const showPills = c.show_pills !== false;
+    const showNav = c.show_pills !== false;
+    const enableZoom = !!c.enable_zoom;
+    const fadeEdges = !!c.fade_stage_edges;
     const enableAnim = c.enable_entrance_anim !== false;
     const enterState = enableAnim ? this._animState : "in";
 
@@ -313,11 +471,15 @@ export default class GrowthInteractiveProduct extends GrowthElement {
       <section
         class="ip"
         data-theme=${theme}
+        data-header-layout=${headerLayout}
+        data-mobile-card=${mobileCardLayout}
+        data-reverse=${reverse ? "on" : "off"}
         data-hs=${hsSize}
         data-card-size=${cardSize}
         data-media-width=${mediaWidth}
         data-content-align=${contentAlign}
         data-pulse=${pulse ? "on" : "off"}
+        data-fade-edges=${fadeEdges ? "on" : "off"}
         data-enter=${enterState}
         style=${hostStyle}
         aria-label=${localizedSectionTitle ||
@@ -326,14 +488,28 @@ export default class GrowthInteractiveProduct extends GrowthElement {
         @pointerleave=${this._resumeInteraction}
         @focusin=${this._pauseInteraction}
         @focusout=${this._resumeInteraction}
+        @keydown=${this._onKeyDown}
       >
-        ${header}
-        <div class="ip-content" data-reverse=${reverse ? "on" : "off"}>
-          ${this._renderStage(image, hotspots, active, ar)}
-          ${hotspots.length
-            ? this._renderDetails(activeHotspot, hotspots, active, showPills, ar)
-            : nothing}
+        <div class="ip-shell">
+          ${header}
+          <div class="ip-content" data-reverse=${reverse ? "on" : "off"}>
+            ${this._renderStage(image, hotspots, active, ar)}
+            ${hotspots.length
+              ? this._renderDetails(
+                  activeHotspot,
+                  hotspots,
+                  active,
+                  showNav,
+                  navStyle,
+                  enableZoom,
+                  ar
+                )
+              : nothing}
+          </div>
         </div>
+        ${enableZoom && activeHotspot
+          ? this._renderLightbox(activeHotspot, hotspots, active, ar)
+          : nothing}
       </section>
     `;
   }
@@ -346,7 +522,11 @@ export default class GrowthInteractiveProduct extends GrowthElement {
   ) {
     return html`
       <div class="ip-stage-wrap">
-        <div class="ip-stage">
+        <div
+          class="ip-stage"
+          @touchstart=${this._onTouchStart}
+          @touchend=${this._onTouchEnd}
+        >
           ${image
             ? html`<img
                 class="ip-img"
@@ -360,7 +540,7 @@ export default class GrowthInteractiveProduct extends GrowthElement {
           ${image
             ? hotspots.map((h, i) => {
                 const { x, y } = this._pos(h, i);
-                const label =
+                const localizedMarkerAria =
                   this.localizedString(h.title) ||
                   `${ar ? "ميزة" : "Feature"} ${i + 1}`;
                 return html`<button
@@ -369,7 +549,7 @@ export default class GrowthInteractiveProduct extends GrowthElement {
                   data-active=${i === active ? "true" : "false"}
                   style=${`left:${x}%; top:${y}%; --ip-hs-delay:${(0.4 + i * 0.08).toFixed(2)}s`}
                   aria-pressed=${i === active ? "true" : "false"}
-                  aria-label=${label}
+                  aria-label=${localizedMarkerAria}
                   @click=${() => this._setActive(i)}
                 >
                   ${i + 1}
@@ -385,7 +565,9 @@ export default class GrowthInteractiveProduct extends GrowthElement {
     activeHotspot: Hotspot | undefined,
     hotspots: Hotspot[],
     active: number,
-    showPills: boolean,
+    showNav: boolean,
+    navStyle: NavStyle,
+    enableZoom: boolean,
     ar: boolean
   ) {
     const detailAspect = this._pickValue<DetailImageAspect>(
@@ -399,7 +581,13 @@ export default class GrowthInteractiveProduct extends GrowthElement {
     );
 
     return html`
-      <aside class="ip-details" aria-live="polite">
+      <aside
+        class="ip-details"
+        data-has-media=${img ? "true" : "false"}
+        aria-live="polite"
+        @touchstart=${this._onTouchStart}
+        @touchend=${this._onTouchEnd}
+      >
         <div
           class="ip-detail-media"
           data-aspect=${detailAspect}
@@ -411,7 +599,18 @@ export default class GrowthInteractiveProduct extends GrowthElement {
                 src=${img}
                 alt=${localizedTitle || (ar ? "صورة الميزة" : "Feature image")}
                 loading="lazy"
+                draggable="false"
               />`
+            : nothing}
+          ${img && enableZoom
+            ? html`<button
+                type="button"
+                class="ip-zoom-btn"
+                aria-label=${ar ? "تكبير صورة الميزة" : "Zoom feature image"}
+                @click=${() => this._openZoom()}
+              >
+                <span class="ip-zoom-icon">${this._expandIcon()}</span>
+              </button>`
             : nothing}
         </div>
         ${localizedTitle
@@ -420,24 +619,157 @@ export default class GrowthInteractiveProduct extends GrowthElement {
         ${localizedDescription
           ? html`<p class="ip-detail-desc is-enter">${localizedDescription}</p>`
           : nothing}
-        ${showPills && hotspots.length > 1
-          ? html`<div class="ip-pills">
-              ${hotspots.map(
-                (h, i) => html`<button
-                  type="button"
-                  class="ip-pill"
-                  data-active=${i === active ? "true" : "false"}
-                  aria-pressed=${i === active ? "true" : "false"}
-                  aria-label=${this.localizedString(h.title) ||
-                  `${ar ? "ميزة رقم" : "Feature"} ${i + 1}`}
-                  @click=${() => this._setActive(i)}
-                >
-                  ${i + 1}
-                </button>`
-              )}
-            </div>`
+        ${showNav && hotspots.length > 1
+          ? navStyle === "controls"
+            ? this._renderControlsBar(hotspots, active, ar)
+            : this._renderPills(hotspots, active, ar)
           : nothing}
       </aside>
     `;
+  }
+
+  private _renderPills(hotspots: Hotspot[], active: number, ar: boolean) {
+    return html`<div class="ip-pills">
+      ${hotspots.map(
+        (h, i) => html`<button
+          type="button"
+          class="ip-pill"
+          data-active=${i === active ? "true" : "false"}
+          aria-pressed=${i === active ? "true" : "false"}
+          aria-label=${this.localizedString(h.title) ||
+          `${ar ? "ميزة رقم" : "Feature"} ${i + 1}`}
+          @click=${() => this._setActive(i)}
+        >
+          ${i + 1}
+        </button>`
+      )}
+    </div>`;
+  }
+
+  private _renderControlsBar(hotspots: Hotspot[], active: number, ar: boolean) {
+    return html`<div class="ip-controls">
+      <div class="ip-counter" aria-hidden="true">
+        <b class="ip-counter-cur">${this._pad2(active + 1)}</b>
+        <span class="ip-counter-sep">/</span>
+        <span class="ip-counter-total">${this._pad2(hotspots.length)}</span>
+      </div>
+      <div class="ip-track">
+        ${hotspots.map(
+          (h, i) => html`<button
+            type="button"
+            class="ip-track-seg"
+            data-active=${i === active ? "true" : "false"}
+            aria-pressed=${i === active ? "true" : "false"}
+            aria-label=${this.localizedString(h.title) ||
+            `${ar ? "ميزة رقم" : "Feature"} ${i + 1}`}
+            @click=${() => this._setActive(i)}
+          ></button>`
+        )}
+      </div>
+      <div class="ip-arrows">
+        <button
+          type="button"
+          class="ip-arrow"
+          aria-label=${ar ? "الميزة السابقة" : "Previous feature"}
+          @click=${() => this._step(-1)}
+        >
+          ${this._prevIcon(ar)}
+        </button>
+        <button
+          type="button"
+          class="ip-arrow"
+          aria-label=${ar ? "الميزة التالية" : "Next feature"}
+          @click=${() => this._step(1)}
+        >
+          ${this._nextIcon(ar)}
+        </button>
+      </div>
+    </div>`;
+  }
+
+  private _renderLightbox(
+    activeHotspot: Hotspot,
+    hotspots: Hotspot[],
+    active: number,
+    ar: boolean
+  ) {
+    const img = activeHotspot.image || "";
+    const localizedTitle = this.localizedString(activeHotspot.title);
+    const localizedDescription = this.localizedString(
+      activeHotspot.description
+    );
+
+    return html`<dialog
+      class="ip-lightbox"
+      aria-label=${localizedTitle || (ar ? "معاينة الميزة" : "Feature preview")}
+      @click=${this._onDialogClick}
+      @close=${this._onDialogClose}
+    >
+      <div
+        class="ip-lb-media"
+        @touchstart=${this._onTouchStart}
+        @touchend=${this._onTouchEnd}
+      >
+        ${img
+          ? html`<img
+              class="ip-lb-img"
+              src=${img}
+              alt=${localizedTitle || (ar ? "صورة الميزة" : "Feature image")}
+              draggable="false"
+            />`
+          : nothing}
+        <button
+          type="button"
+          class="ip-lb-close"
+          aria-label=${ar ? "إغلاق" : "Close"}
+          @click=${this._closeZoom}
+        >
+          ${this._closeIcon()}
+        </button>
+      </div>
+      <div
+        class="ip-lb-bar"
+        @touchstart=${this._onTouchStart}
+        @touchend=${this._onTouchEnd}
+      >
+        <div class="ip-lb-copy">
+          ${localizedTitle
+            ? html`<h3 class="ip-lb-title">${localizedTitle}</h3>`
+            : nothing}
+          ${localizedDescription
+            ? html`<p class="ip-lb-desc">${localizedDescription}</p>`
+            : nothing}
+        </div>
+        ${hotspots.length > 1
+          ? html`<div class="ip-lb-nav">
+              <div class="ip-counter" aria-hidden="true">
+                <b class="ip-counter-cur">${this._pad2(active + 1)}</b>
+                <span class="ip-counter-sep">/</span>
+                <span class="ip-counter-total"
+                  >${this._pad2(hotspots.length)}</span
+                >
+              </div>
+              <div class="ip-arrows">
+                <button
+                  type="button"
+                  class="ip-arrow"
+                  aria-label=${ar ? "الميزة السابقة" : "Previous feature"}
+                  @click=${() => this._step(-1)}
+                >
+                  ${this._prevIcon(ar)}
+                </button>
+                <button
+                  type="button"
+                  class="ip-arrow"
+                  aria-label=${ar ? "الميزة التالية" : "Next feature"}
+                  @click=${() => this._step(1)}
+                >
+                  ${this._nextIcon(ar)}
+                </button>
+              </div>
+            </div>`
+          : nothing}
+      </div>
+    </dialog>`;
   }
 }
