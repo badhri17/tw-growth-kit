@@ -6,6 +6,7 @@
     "scripts": {
         "predev": "pnpm run audit:minimums && pnpm run audit:icons && pnpm run audit:localized",
         "dev": "vite",
+        "dev:video": "pnpm dev --mode video",
         "prebuild": "pnpm run audit:minimums && pnpm run audit:icons && pnpm run audit:localized",
         "build": "vite build",
         "postbuild": "node scripts/audit-localized-strings.mjs --dist",

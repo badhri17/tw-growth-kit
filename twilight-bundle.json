@@ -11307,6 +11307,1366 @@
                     "value": "md"
                 }
             ]
+        },
+        {
+            "title": "معرض الفيديو",
+            "icon": "sicon-film-reel",
+            "name": "video-gallery",
+            "key": "511e9d91-0c28-4fd3-8594-65dee67e4c6f",
+            "fields": [
+                {
+                    "type": "static",
+                    "format": "title",
+                    "id": "gkv_styles",
+                    "variant": "h6",
+                    "value": "<style>@supports selector(:has(*)) { .form--static-title:has(.gkv-style-anchor){display:none!important} .form--elements-wrapper:has(#gkv_panel){--gkv-brand:#6440e2;--gkv-line:#e6e3f0;--gkv-soft:#f5f3ff;--gkv-ink:#221d2c} .form--elements-wrapper:has(#gkv_panel) > div:has([id^=\"gkv_\"]){ margin-block:0 18px!important;padding-bottom:0!important } .form--elements-wrapper:has(#gkv_panel) > div:has([id^=\"gkv_\"]) > label{color:var(--gkv-ink);font-weight:700;font-size:15px;margin-block:0 12px!important} .form--elements-wrapper:has(#gkv_panel) .form--items-radio-list:has(#gkv_panel)>label{ position:absolute;clip:rect(0 0 0 0);width:1px;height:1px;overflow:hidden } .form--elements-wrapper:has(#gkv_panel) .form--items-radio-list > .input-container > [id^=\"gkv_\"] {display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;min-height:0} .form--elements-wrapper:has(#gkv_panel) .form--items-radio-list > .input-container > [id^=\"gkv_\"] > div { position:relative;display:flex;align-items:center;justify-content:center;gap:6px;flex-direction:column; color:#575265;background:white;border:1px solid var(--gkv-line);border-radius:12px;min-height:76px; transition:color .16s,background-color .16s,border-color .16s;min-width:0 } .form--elements-wrapper:has(#gkv_panel) .form--items-radio-list [id^=\"gkv_\"] > div:hover{border-color:#ac98fb} .form--elements-wrapper:has(#gkv_panel) .form--items-radio-list [id^=\"gkv_\"] > div:has(input:checked){ background:var(--gkv-soft);color:var(--gkv-brand);border-color:var(--gkv-brand);box-shadow:inset 0 0 0 0.5px var(--gkv-brand) } .form--elements-wrapper:has(#gkv_panel) .form--items-radio-list [id^=\"gkv_\"] > div:has(input:focus-visible){outline:2px solid #a496ff;outline-offset:2px} .form--elements-wrapper:has(#gkv_panel) .form--items-radio-list [id^=\"gkv_\"] > div > div.checkbox{display:contents!important} .form--elements-wrapper:has(#gkv_panel) .form--items-radio-list [id^=\"gkv_\"] > div > div:not(.checkbox){order:-1;pointer-events:none} .form--elements-wrapper:has(#gkv_panel) .form--items-radio-list [id^=\"gkv_\"] input[type=radio]{ position:absolute!important;opacity:0!important;inset:0!important;border-radius:0!important;width:100%!important;height:100%!important;display:block!important;cursor:pointer;clip:auto!important;clip-path:none!important;appearance:none!important;margin:0!important;padding:0!important;z-index:3!important;transform:none!important } .form--elements-wrapper:has(#gkv_panel) .form--items-radio-list [id^=\"gkv_\"] input[type=radio] + label{ position:static!important;margin:0!important;background:transparent!important;padding:0!important; color:inherit!important;border:0!important;font-weight:600!important;font-size:13px;line-height:1.6;cursor:pointer;display:block;text-align:center } .form--elements-wrapper:has(#gkv_panel) .form--items-radio-list [id^=\"gkv_\"] input[type=radio] + label::before {display:none!important} .form--elements-wrapper:has(#gkv_panel) .form--items-radio-list [id^=\"gkv_\"] input[type=radio] + label::after {display:none!important} .form--elements-wrapper:has(#gkv_panel) .form--items-radio-list [id^=\"gkv_\"] svg{display:block;flex:none;max-width:100%} #gkv_panel {grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;border-bottom:1px solid var(--gkv-line);margin-top:-6px} #gkv_panel > div {flex-direction:row!important;min-height:50px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important} #gkv_panel > div:has(input:checked) {box-shadow:inset 0 -3px var(--gkv-brand)!important} #gkv_layout .gkv-check {position:absolute;top:5px;right:5px} #gkv_layout > div > div:not(.checkbox) > svg:not(.gkv-check) {width:clamp(65px,21vw,82px);height:auto} #gkv_layout>div:not(:has(input:checked)) svg{color:#a6a2b7} #gkv_viewer {grid-template-columns:1fr 1fr 1fr 1.45fr!important;gap:6px!important} #gkv_viewer>div {min-height:60px!important} #gkv_viewer>div label{font-size:12px!important;white-space:nowrap} #gkv_ending{grid-template-columns:repeat(3,minmax(0,1fr))!important} :is(#gkv_ending,#gkv_order,#gkv_ring)>div{min-height:42px!important;border-radius:9px!important} .form--elements-wrapper:has(#gkv_panel) > div:has(:is(#gkv_viewer,#gkv_order,#gkv_ring)){padding-top:18px;border-top:1px solid var(--gkv-line)} .form--elements-wrapper:has(#gkv_layout input:checked:not([value=slider])) > div:has(#gkv_order){display:none!important} .form--elements-wrapper:has(#gkv_layout input:checked:not([value=circles])) > div:has(#gkv_ring){display:none!important} #gkv_ring {grid-template-columns:repeat(3,minmax(0,1fr))!important} .form--elements-wrapper:has(#gkv_panel input[value=design]:checked) > div:has(#gkv_content_head_marker), .form--elements-wrapper:has(#gkv_panel input[value=design]:checked) > div:has(#gkv_content_head_marker) ~ div, .form--elements-wrapper:has(#gkv_panel input[value=content]:checked) > div:has(#gkv_panel) ~ div:has(~ div #gkv_content_head_marker), .form--elements-wrapper:has(#gkv_panel input[value=content]:checked) > div:has(#gkv_play_head_marker), .form--elements-wrapper:has(#gkv_panel input[value=content]:checked) > div:has(#gkv_play_head_marker) ~ div, .form--elements-wrapper:has(#gkv_panel input[value=playback]:checked) > div:has(#gkv_panel) ~ div:has(~ div #gkv_play_head_marker){display:none!important} .form--elements-wrapper:has(#gkv_layout input:checked:not([value=circles])) > div:has(#gkv_diameter), .form--elements-wrapper:has(#gkv_layout input[value=circles]:checked) > div:has(:is(#gkv_radius,#gkv_play_icon)), .form--elements-wrapper:has(#gkv_layout input[value=grid]:checked) > div:has(:is(#gkv_arrows,#gkv_pagination)), .form--elements-wrapper:has(#gkv_layout input:checked:not([value=slider])) > div:has(#gkv_focus_width), .form--elements-wrapper:has(#gkv_order input[value=flat]:checked) > div:has(#gkv_focus_width), .form--elements-wrapper:has(#gkv_layout input:is([value=circles],[value=cinema]):checked) > div:has(:is(#gkv_columns,#gkv_columns_desktop)), .form--elements-wrapper:has(#gkv_layout input[value=slider]:checked):has(#gkv_order input[value=focus]:checked) > div:has(:is(#gkv_columns,#gkv_columns_desktop)), .form--elements-wrapper:has(#gkv_layout input[value=circles]:checked) > div:has(:is(#gkv_ratio,#gkv_ratio_desktop)){display:none!important} .form--elements-wrapper:has(#gkv_panel) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;align-items:end} .form--elements-wrapper:has(#gkv_panel)>div {grid-column:1/-1;min-width:0} .form--elements-wrapper:has(#gkv_panel)>div:has(:is(#gkv_columns,#gkv_ratio,#gkv_columns_desktop,#gkv_ratio_desktop,#gkv_gap,#gkv_radius,#gkv_diameter,#space_top,#space_bottom)) {grid-column:auto} .form--elements-wrapper:has(#gkv_panel)>div:has(#gkv_panel){position:sticky;top:0;z-index:15;background:#fff;padding-top:6px} .form--elements-wrapper:has(#gkv_panel)>div:has(:is(#gkv_columns,#gkv_ratio,#gkv_columns_desktop,#gkv_ratio_desktop,#gkv_gap,#gkv_radius,#gkv_diameter,#space_top,#space_bottom))>label {font-size:13px;line-height:1.5;margin-bottom:8px!important} .form--elements-wrapper:has(#gkv_panel) .form--collection-item {border-radius:13px;border:1px solid var(--gkv-line);margin-bottom:16px;padding-bottom:8px} .form--elements-wrapper:has(#gkv_panel) .form--collection-item>label {background:var(--gkv-soft);color:var(--gkv-brand);border-radius:13px 13px 0 0;margin-bottom:4px} .form--elements-wrapper:has(#gkv_panel) .form--collection-item>div {padding:5px 12px!important;margin:4px 0!important} .form--elements-wrapper:has(#gkv_panel) .form--collection-item>div>label {margin-bottom:6px!important} .form--elements-wrapper:has(#gkv_panel) :is([id^=gkv_src__],[id^=gkv_link__]) {direction:ltr;text-align:left;font-size:12px} .form--elements-wrapper:has(#gkv_layout input[value=circles]:checked) > div:has(#gkv_desktop_marker) {display:none!important} .form--elements-wrapper:has(#gkv_layout input:checked:not([value=circles])) > div:has(#gkv_gap) {grid-column:1} .form--elements-wrapper:has(#gkv_layout input[value=cinema]:checked) > div:has(:is(#gkv_ratio,#gkv_ratio_desktop)), .form--elements-wrapper:has(#gkv_layout input[value=slider]:checked):has(#gkv_order input[value=focus]:checked)>div:has(:is(#gkv_ratio,#gkv_ratio_desktop)) {grid-column:1/-1} .form--elements-wrapper:has(#gkv_panel) .form--collection-item>div:has(input[name=gkv_more]:not(:checked))~div {display:none!important} .form--elements-wrapper:has(#gkv_panel) .form--collection-item>div:has(input[name=gkv_more]) {border-top:1px solid var(--gkv-line);margin-top:8px!important;padding-top:10px!important} .form--elements-wrapper:has(#gkv_panel) .form--collection-item {border-color:var(--gkv-line)!important;border-radius:12px!important;background:#fff!important} .form--elements-wrapper:has(#gkv_panel) .form--collection-item>label {border-radius:12px 12px 0 0!important} .form--elements-wrapper:has(#gkv_panel) .dropdown-toggle, .form--elements-wrapper:has(#gkv_panel) .input-wrapper, .form--elements-wrapper:has(#gkv_panel) .input-wrapper input {border-color:var(--gkv-line)!important;border-radius:9px!important} .form--elements-wrapper:has(#gkv_panel) .input-wrapper:focus-within, .form--elements-wrapper:has(#gkv_panel) .dropdown-toggle:focus-within {outline:2px solid var(--gkv-brand);outline-offset:1px} .form--elements-wrapper:has(#gkv_panel) > div:has(#gkv_panel) {box-shadow:0 5px 10px #fff} .form--elements-wrapper:has(#gkv_panel) ~ .form--submit-button {bottom:0!important;background:#fff!important;padding:10px 12px calc(10px + env(safe-area-inset-bottom))!important;width:100%!important;box-shadow:0 -4px 14px #150e3410!important}  .form--elements-wrapper:has(#gkv_panel) ~ .form--submit-button>button {width:100%!important;border-radius:9px!important} }</style><span class=\"gkv-style-anchor\" hidden></span>"
+                },
+                {
+                    "type": "static",
+                    "format": "title",
+                    "id": "brand-header",
+                    "value": "<style>@keyframes gkDraw{0%{stroke-dashoffset:1;opacity:0}8%{opacity:1}55%{stroke-dashoffset:0;opacity:1}78%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}.gk-line{stroke-dasharray:1;stroke-dashoffset:1;animation:gkDraw 5s ease-in-out infinite}@keyframes gkDotPop{0%,50%{opacity:0;transform:scale(.4)}58%,78%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.6)}}.gk-dot{transform-origin:center;transform-box:fill-box;animation:gkDotPop 5s ease-in-out infinite}</style><div style='position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(180deg,#ffffff 0%,#f8f6ff 100%);border:1px solid rgba(98,65,217,.18);box-shadow:0 10px 28px rgba(34,20,80,.08);direction:rtl;font-weight:normal;margin-bottom:16px;'><div aria-hidden='true' style='position:absolute;top:-38px;left:50%;transform:translateX(-50%);width:280px;height:150px;background:radial-gradient(60% 70% at 50% 0%,rgba(98,65,217,.16),transparent 70%);pointer-events:none;'></div><div style='position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px 20px 16px;border-bottom:1px solid rgba(98,65,217,.10);'><img src='https://growthkit.growthstack-sa.com/logo.png' alt='عناصر النمو' style='position:relative;display:block;width:185px;max-width:76%;height:auto;'><div style='position:relative;margin-top:9px;font-size:12px;font-weight:500;color:#6b7280;'>عناصر مصمّمة لرفع مبيعات متجرك</div></div><div style='position:relative;padding:14px 14px 14px;'><a href='https://growthkit.growthstack-sa.com/lab/video-gallery' target='_blank' style='display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:9px 12px;border-radius:11px;background:linear-gradient(135deg,#6b4de0,#4c2fb8);border:1px solid rgba(98,65,217,.4);color:#ffffff;font-size:12.5px;font-weight:700;text-decoration:none;box-shadow:0 6px 16px rgba(98,65,217,.28);'><svg width='15' height='15' viewBox='0 0 24 24' fill='none'><path d='M10 2v7.5a2 2 0 0 1-.2.9L4.7 20.5a1 1 0 0 0 .9 1.5h12.8a1 1 0 0 0 .9-1.5L14.2 10.4a2 2 0 0 1-.2-.9V2M8.5 2h7M7 16h10' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'></path></svg>جرّب هذا العنصر في المختبر</a><div style='display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px;'><a href='https://growthkit.growthstack-sa.com/docs/video-gallery' target='_blank' style='display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 6px;border-radius:11px;background:rgba(98,65,217,.045);border:1px solid rgba(98,65,217,.14);color:#3b2878;font-size:11px;font-weight:700;text-decoration:none;'><svg width='15' height='15' viewBox='0 0 24 24' fill='none'><path d='M12 6S9.5 4 4 4v13c5.5 0 8 2 8 2s2.5-2 8-2V4c-5.5 0-8 2-8 2zM12 6v15' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'></path></svg>دليل الإعدادات</a><a href='https://growthkit.growthstack-sa.com/components' target='_blank' style='display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 6px;border-radius:11px;background:rgba(98,65,217,.045);border:1px solid rgba(98,65,217,.14);color:#3b2878;font-size:11px;font-weight:700;text-decoration:none;'><svg width='15' height='15' viewBox='0 0 24 24' fill='none'><rect x='3' y='3' width='7' height='7' rx='1.5' stroke='currentColor' stroke-width='1.7'></rect><rect x='14' y='3' width='7' height='7' rx='1.5' stroke='currentColor' stroke-width='1.7'></rect><rect x='14' y='14' width='7' height='7' rx='1.5' stroke='currentColor' stroke-width='1.7'></rect><rect x='3' y='14' width='7' height='7' rx='1.5' stroke='currentColor' stroke-width='1.7'></rect></svg>كل العناصر</a><a href='https://growthkit.growthstack-sa.com/gallery' target='_blank' style='display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 6px;border-radius:11px;background:rgba(98,65,217,.045);border:1px solid rgba(98,65,217,.14);color:#3b2878;font-size:11px;font-weight:700;text-decoration:none;'><svg width='15' height='15' viewBox='0 0 24 24' fill='none'><rect x='3' y='3' width='18' height='18' rx='2.5' stroke='currentColor' stroke-width='1.7'></rect><circle cx='9' cy='9' r='2' stroke='currentColor' stroke-width='1.7'></circle><path d='M21 15l-4.5-4.5L6 21' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'></path></svg>معرض الأمثلة</a></div><a href='https://growthkit.growthstack-sa.com/' target='_blank' style='margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:11px;background:rgba(98,65,217,.07);border:1px solid rgba(98,65,217,.22);text-decoration:none;'><span style='font-size:12px;font-weight:800;color:#4c2fb8;'>اكتشف عناصر النمو</span><span style='flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#6b4de0,#4c2fb8);display:grid;place-items:center;color:#ffffff;'><svg width='14' height='14' viewBox='0 0 24 24' fill='none'><path d='M19 12H5M11 18l-6-6 6-6' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'></path></svg></span></a></div></div>",
+                    "variant": "h5"
+                },
+                {
+                    "type": "items",
+                    "format": "radio-list",
+                    "id": "gkv_panel",
+                    "label": "القسم",
+                    "source": "Manual",
+                    "required": false,
+                    "options": [
+                        {
+                            "label": "التصميم",
+                            "value": "design",
+                            "key": "gkv_panel-design",
+                            "HTML": "<svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" aria-hidden=\"true\"><path d=\"M4 6h6m4 0h6M4 12h10m4 0h2M4 18h2m4 0h10M10 3v6m6 0v6M8 15v6\"/></svg>",
+                            "activeHTML": "<svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" aria-hidden=\"true\"><path d=\"M4 6h6m4 0h6M4 12h10m4 0h2M4 18h2m4 0h10M10 3v6m6 0v6M8 15v6\"/></svg>"
+                        },
+                        {
+                            "label": "المحتوى",
+                            "value": "content",
+                            "key": "gkv_panel-content",
+                            "HTML": "<svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" aria-hidden=\"true\"><path d=\"m3 10 17-5-1-3-17 5 1 3v10q0 1 1 1h16q1 0 1-1V10H3zm3-4 3 2m2-4 3 2m2-3 3 1\"/></svg>",
+                            "activeHTML": "<svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" aria-hidden=\"true\"><path d=\"m3 10 17-5-1-3-17 5 1 3v10q0 1 1 1h16q1 0 1-1V10H3zm3-4 3 2m2-4 3 2m2-3 3 1\"/></svg>"
+                        },
+                        {
+                            "label": "التشغيل",
+                            "value": "playback",
+                            "key": "gkv_panel-playback",
+                            "HTML": "<svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9.5\"/><path d=\"m10 8 6 4-6 4z\"/></svg>",
+                            "activeHTML": "<svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9.5\"/><path d=\"m10 8 6 4-6 4z\"/></svg>"
+                        }
+                    ],
+                    "selected": [
+                        {
+                            "value": "design",
+                            "label": "التصميم",
+                            "key": "gkv_panel-design"
+                        }
+                    ],
+                    "value": "design"
+                },
+                {
+                    "type": "items",
+                    "format": "radio-list",
+                    "id": "gkv_layout",
+                    "label": "شكل المعرض",
+                    "source": "Manual",
+                    "required": false,
+                    "options": [
+                        {
+                            "label": "سلايدر",
+                            "value": "slider",
+                            "key": "gkv_layout-slider",
+                            "HTML": "<svg viewBox=\"0 0 82 34\" width=\"82\" height=\"34\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"1\" y=\"1\" width=\"17\" height=\"32\" rx=\"3\" opacity=\".45\"/><rect x=\"22\" y=\"1\" width=\"17\" height=\"32\" rx=\"3\" opacity=\".45\"/><rect x=\"43\" y=\"1\" width=\"17\" height=\"32\" rx=\"3\" opacity=\".45\"/><rect x=\"64\" y=\"1\" width=\"17\" height=\"32\" rx=\"3\" opacity=\"1\"/><path d=\"m70 12 7 5-7 5z\" fill=\"white\"/></svg>",
+                            "activeHTML": "<svg viewBox=\"0 0 82 34\" width=\"82\" height=\"34\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"1\" y=\"1\" width=\"17\" height=\"32\" rx=\"3\" opacity=\".45\"/><rect x=\"22\" y=\"1\" width=\"17\" height=\"32\" rx=\"3\" opacity=\".45\"/><rect x=\"43\" y=\"1\" width=\"17\" height=\"32\" rx=\"3\" opacity=\".45\"/><rect x=\"64\" y=\"1\" width=\"17\" height=\"32\" rx=\"3\" opacity=\"1\"/><path d=\"m70 12 7 5-7 5z\" fill=\"white\"/></svg><svg class=\"gkv-check\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"8\" fill=\"currentColor\"/><path d=\"m4.5 8 2.3 2.3 4.7-4.7\" fill=\"none\" stroke=\"white\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>"
+                        },
+                        {
+                            "label": "دوائر",
+                            "value": "circles",
+                            "key": "gkv_layout-circles",
+                            "HTML": "<svg viewBox=\"0 0 82 34\" width=\"82\" height=\"34\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"17\" cy=\"15\" r=\"10\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"17\" cy=\"15\" r=\"7\" opacity=\".45\"/><rect x=\"11\" y=\"29\" width=\"12\" height=\"2\" rx=\"1\"/><circle cx=\"41\" cy=\"15\" r=\"10\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"41\" cy=\"15\" r=\"7\" opacity=\".45\"/><rect x=\"35\" y=\"29\" width=\"12\" height=\"2\" rx=\"1\"/><circle cx=\"65\" cy=\"15\" r=\"10\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"65\" cy=\"15\" r=\"7\" opacity=\".45\"/><rect x=\"59\" y=\"29\" width=\"12\" height=\"2\" rx=\"1\"/></svg>",
+                            "activeHTML": "<svg viewBox=\"0 0 82 34\" width=\"82\" height=\"34\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"17\" cy=\"15\" r=\"10\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"17\" cy=\"15\" r=\"7\" opacity=\".45\"/><rect x=\"11\" y=\"29\" width=\"12\" height=\"2\" rx=\"1\"/><circle cx=\"41\" cy=\"15\" r=\"10\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"41\" cy=\"15\" r=\"7\" opacity=\".45\"/><rect x=\"35\" y=\"29\" width=\"12\" height=\"2\" rx=\"1\"/><circle cx=\"65\" cy=\"15\" r=\"10\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"65\" cy=\"15\" r=\"7\" opacity=\".45\"/><rect x=\"59\" y=\"29\" width=\"12\" height=\"2\" rx=\"1\"/></svg><svg class=\"gkv-check\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"8\" fill=\"currentColor\"/><path d=\"m4.5 8 2.3 2.3 4.7-4.7\" fill=\"none\" stroke=\"white\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>"
+                        },
+                        {
+                            "label": "شبكة",
+                            "value": "grid",
+                            "key": "gkv_layout-grid",
+                            "HTML": "<svg viewBox=\"0 0 82 34\" width=\"82\" height=\"34\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"10\" y=\"2\" rx=\"3\" width=\"19\" height=\"13\" opacity=\".48\"/><rect x=\"32\" y=\"2\" rx=\"3\" width=\"19\" height=\"13\" opacity=\".48\"/><rect x=\"54\" y=\"2\" rx=\"3\" width=\"19\" height=\"13\" opacity=\"1\"/><rect x=\"10\" y=\"18\" rx=\"3\" width=\"19\" height=\"13\" opacity=\".48\"/><rect x=\"32\" y=\"18\" rx=\"3\" width=\"19\" height=\"13\" opacity=\".48\"/><rect x=\"54\" y=\"18\" rx=\"3\" width=\"19\" height=\"13\" opacity=\".48\"/></svg>",
+                            "activeHTML": "<svg viewBox=\"0 0 82 34\" width=\"82\" height=\"34\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"10\" y=\"2\" rx=\"3\" width=\"19\" height=\"13\" opacity=\".48\"/><rect x=\"32\" y=\"2\" rx=\"3\" width=\"19\" height=\"13\" opacity=\".48\"/><rect x=\"54\" y=\"2\" rx=\"3\" width=\"19\" height=\"13\" opacity=\"1\"/><rect x=\"10\" y=\"18\" rx=\"3\" width=\"19\" height=\"13\" opacity=\".48\"/><rect x=\"32\" y=\"18\" rx=\"3\" width=\"19\" height=\"13\" opacity=\".48\"/><rect x=\"54\" y=\"18\" rx=\"3\" width=\"19\" height=\"13\" opacity=\".48\"/></svg><svg class=\"gkv-check\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"8\" fill=\"currentColor\"/><path d=\"m4.5 8 2.3 2.3 4.7-4.7\" fill=\"none\" stroke=\"white\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>"
+                        },
+                        {
+                            "label": "سينمائي",
+                            "value": "cinema",
+                            "key": "gkv_layout-cinema",
+                            "HTML": "<svg viewBox=\"0 0 82 34\" width=\"82\" height=\"34\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"13\" y=\"1\" width=\"56\" height=\"24\" rx=\"4\" opacity=\".72\"/><path d=\"m38 9 7 4-7 4z\" fill=\"white\"/><rect x=\"21\" y=\"27\" width=\"8\" height=\"6\" rx=\"1.5\" opacity=\".45\"/><rect x=\"32\" y=\"27\" width=\"8\" height=\"6\" rx=\"1.5\" opacity=\".45\"/><rect x=\"43\" y=\"27\" width=\"8\" height=\"6\" rx=\"1.5\" opacity=\".45\"/><rect x=\"54\" y=\"27\" width=\"8\" height=\"6\" rx=\"1.5\" opacity=\".45\"/></svg>",
+                            "activeHTML": "<svg viewBox=\"0 0 82 34\" width=\"82\" height=\"34\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"13\" y=\"1\" width=\"56\" height=\"24\" rx=\"4\" opacity=\".72\"/><path d=\"m38 9 7 4-7 4z\" fill=\"white\"/><rect x=\"21\" y=\"27\" width=\"8\" height=\"6\" rx=\"1.5\" opacity=\".45\"/><rect x=\"32\" y=\"27\" width=\"8\" height=\"6\" rx=\"1.5\" opacity=\".45\"/><rect x=\"43\" y=\"27\" width=\"8\" height=\"6\" rx=\"1.5\" opacity=\".45\"/><rect x=\"54\" y=\"27\" width=\"8\" height=\"6\" rx=\"1.5\" opacity=\".45\"/></svg><svg class=\"gkv-check\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"8\" fill=\"currentColor\"/><path d=\"m4.5 8 2.3 2.3 4.7-4.7\" fill=\"none\" stroke=\"white\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>"
+                        }
+                    ],
+                    "selected": [
+                        {
+                            "value": "slider",
+                            "label": "سلايدر",
+                            "key": "gkv_layout-slider"
+                        }
+                    ],
+                    "value": "slider"
+                },
+                {
+                    "type": "items",
+                    "format": "radio-list",
+                    "id": "gkv_viewer",
+                    "label": "عند الضغط على الفيديو",
+                    "source": "Manual",
+                    "required": false,
+                    "options": [
+                        {
+                            "label": "ريلز",
+                            "value": "reels",
+                            "key": "gkv_viewer-reels",
+                            "HTML": "<svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" aria-hidden=\"true\"><path d=\"M7 3v18l-4-4m4 4 4-4M17 21V3l-4 4m4-4 4 4\"/></svg>",
+                            "activeHTML": "<svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" aria-hidden=\"true\"><path d=\"M7 3v18l-4-4m4 4 4-4M17 21V3l-4 4m4-4 4 4\"/></svg>"
+                        },
+                        {
+                            "label": "قصص",
+                            "value": "stories",
+                            "key": "gkv_viewer-stories",
+                            "HTML": "<svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" aria-hidden=\"true\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"M2 9h20M8 9v11m8-11v11\"/></svg>",
+                            "activeHTML": "<svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" aria-hidden=\"true\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"M2 9h20M8 9v11m8-11v11\"/></svg>"
+                        },
+                        {
+                            "label": "نافذة",
+                            "value": "lightbox",
+                            "key": "gkv_viewer-lightbox",
+                            "HTML": "<svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" aria-hidden=\"true\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"M2 9h20M6 6.6h.2m3 0h.2\"/></svg>",
+                            "activeHTML": "<svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" aria-hidden=\"true\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"M2 9h20M6 6.6h.2m3 0h.2\"/></svg>"
+                        },
+                        {
+                            "label": "داخل الصفحة",
+                            "value": "inline",
+                            "key": "gkv_viewer-inline",
+                            "HTML": "<svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9.5\"/><path d=\"m10 8 6 4-6 4z\"/></svg>",
+                            "activeHTML": "<svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9.5\"/><path d=\"m10 8 6 4-6 4z\"/></svg>"
+                        }
+                    ],
+                    "selected": [
+                        {
+                            "value": "reels",
+                            "label": "ريلز",
+                            "key": "gkv_viewer-reels"
+                        }
+                    ],
+                    "value": "reels"
+                },
+                {
+                    "type": "items",
+                    "format": "radio-list",
+                    "id": "gkv_order",
+                    "label": "ترتيب البطاقات",
+                    "source": "Manual",
+                    "required": false,
+                    "options": [
+                        {
+                            "label": "متساوية",
+                            "value": "flat",
+                            "key": "gkv_order-flat"
+                        },
+                        {
+                            "label": "بطاقة بارزة",
+                            "value": "focus",
+                            "key": "gkv_order-focus"
+                        }
+                    ],
+                    "selected": [
+                        {
+                            "value": "flat",
+                            "label": "متساوية",
+                            "key": "gkv_order-flat"
+                        }
+                    ],
+                    "value": "flat"
+                },
+                {
+                    "type": "items",
+                    "format": "radio-list",
+                    "id": "gkv_ring",
+                    "label": "إطار الدوائر",
+                    "source": "Manual",
+                    "required": false,
+                    "options": [
+                        {
+                            "label": "متدرّج",
+                            "value": "gradient",
+                            "key": "gkv_ring-gradient"
+                        },
+                        {
+                            "label": "موحّد",
+                            "value": "plain",
+                            "key": "gkv_ring-plain"
+                        },
+                        {
+                            "label": "بدون",
+                            "value": "none",
+                            "key": "gkv_ring-none"
+                        }
+                    ],
+                    "selected": [
+                        {
+                            "value": "gradient",
+                            "label": "متدرّج",
+                            "key": "gkv_ring-gradient"
+                        }
+                    ],
+                    "value": "gradient"
+                },
+                {
+                    "type": "static",
+                    "format": "title",
+                    "id": "gkv_sizes",
+                    "variant": "h6",
+                    "value": "<div id=\"gkv_sizes_marker\" style=\"display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#211931;margin:6px 0 0\"><svg width='1.05em' height='1.05em' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='2' width='14' height='20' rx='2.5'/><path d='M12 18h.01'/></svg>الأبعاد والمسافات</div>"
+                },
+                {
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "icon": "sicon-keyboard_arrow_down",
+                    "id": "gkv_columns",
+                    "label": "عدد الأعمدة على الجوال",
+                    "source": "Manual",
+                    "required": false,
+                    "selected": [
+                        {
+                            "label": "2",
+                            "value": "2",
+                            "key": "gkv_columns-2"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "1",
+                            "value": "1",
+                            "key": "gkv_columns-1"
+                        },
+                        {
+                            "label": "2",
+                            "value": "2",
+                            "key": "gkv_columns-2"
+                        },
+                        {
+                            "label": "3",
+                            "value": "3",
+                            "key": "gkv_columns-3"
+                        }
+                    ],
+                    "value": "2"
+                },
+                {
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "icon": "sicon-keyboard_arrow_down",
+                    "id": "gkv_ratio",
+                    "label": "نسبة البطاقة على الجوال",
+                    "source": "Manual",
+                    "required": false,
+                    "selected": [
+                        {
+                            "label": "٢ : ٣",
+                            "value": "2/3",
+                            "key": "gkv_ratio-2-3"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "٩ : ١٦ — طولي",
+                            "value": "9/16",
+                            "key": "gkv_ratio-9-16"
+                        },
+                        {
+                            "label": "٢ : ٣",
+                            "value": "2/3",
+                            "key": "gkv_ratio-2-3"
+                        },
+                        {
+                            "label": "٤ : ٥",
+                            "value": "4/5",
+                            "key": "gkv_ratio-4-5"
+                        },
+                        {
+                            "label": "١ : ١ — مربع",
+                            "value": "1/1",
+                            "key": "gkv_ratio-1-1"
+                        },
+                        {
+                            "label": "١٦ : ٩ — عريض",
+                            "value": "16/9",
+                            "key": "gkv_ratio-16-9"
+                        }
+                    ],
+                    "value": "2/3"
+                },
+                {
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "icon": "sicon-keyboard_arrow_down",
+                    "id": "gkv_diameter",
+                    "label": "قطر الدائرة",
+                    "source": "Manual",
+                    "required": false,
+                    "selected": [
+                        {
+                            "label": "104 بكسل",
+                            "value": "104",
+                            "key": "gkv_diameter-104"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "64 بكسل",
+                            "value": "64",
+                            "key": "gkv_diameter-64"
+                        },
+                        {
+                            "label": "76 بكسل",
+                            "value": "76",
+                            "key": "gkv_diameter-76"
+                        },
+                        {
+                            "label": "88 بكسل",
+                            "value": "88",
+                            "key": "gkv_diameter-88"
+                        },
+                        {
+                            "label": "104 بكسل",
+                            "value": "104",
+                            "key": "gkv_diameter-104"
+                        },
+                        {
+                            "label": "120 بكسل",
+                            "value": "120",
+                            "key": "gkv_diameter-120"
+                        },
+                        {
+                            "label": "144 بكسل",
+                            "value": "144",
+                            "key": "gkv_diameter-144"
+                        },
+                        {
+                            "label": "164 بكسل",
+                            "value": "164",
+                            "key": "gkv_diameter-164"
+                        }
+                    ],
+                    "value": "104"
+                },
+                {
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "icon": "sicon-keyboard_arrow_down",
+                    "id": "gkv_focus_width",
+                    "label": "أقصى عرض للبطاقة البارزة",
+                    "source": "Manual",
+                    "required": false,
+                    "selected": [
+                        {
+                            "label": "276 بكسل",
+                            "value": "276",
+                            "key": "gkv_focus_width-276"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "200 بكسل",
+                            "value": "200",
+                            "key": "gkv_focus_width-200"
+                        },
+                        {
+                            "label": "240 بكسل",
+                            "value": "240",
+                            "key": "gkv_focus_width-240"
+                        },
+                        {
+                            "label": "276 بكسل",
+                            "value": "276",
+                            "key": "gkv_focus_width-276"
+                        },
+                        {
+                            "label": "320 بكسل",
+                            "value": "320",
+                            "key": "gkv_focus_width-320"
+                        },
+                        {
+                            "label": "360 بكسل",
+                            "value": "360",
+                            "key": "gkv_focus_width-360"
+                        },
+                        {
+                            "label": "420 بكسل",
+                            "value": "420",
+                            "key": "gkv_focus_width-420"
+                        },
+                        {
+                            "label": "500 بكسل",
+                            "value": "500",
+                            "key": "gkv_focus_width-500"
+                        }
+                    ],
+                    "value": "276"
+                },
+                {
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "icon": "sicon-keyboard_arrow_down",
+                    "id": "gkv_gap",
+                    "label": "المسافة بين المقاطع",
+                    "source": "Manual",
+                    "required": false,
+                    "selected": [
+                        {
+                            "label": "12 بكسل",
+                            "value": "12",
+                            "key": "gkv_gap-12"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "بدون",
+                            "value": "0",
+                            "key": "gkv_gap-0"
+                        },
+                        {
+                            "label": "4 بكسل",
+                            "value": "4",
+                            "key": "gkv_gap-4"
+                        },
+                        {
+                            "label": "8 بكسل",
+                            "value": "8",
+                            "key": "gkv_gap-8"
+                        },
+                        {
+                            "label": "12 بكسل",
+                            "value": "12",
+                            "key": "gkv_gap-12"
+                        },
+                        {
+                            "label": "16 بكسل",
+                            "value": "16",
+                            "key": "gkv_gap-16"
+                        },
+                        {
+                            "label": "20 بكسل",
+                            "value": "20",
+                            "key": "gkv_gap-20"
+                        },
+                        {
+                            "label": "24 بكسل",
+                            "value": "24",
+                            "key": "gkv_gap-24"
+                        },
+                        {
+                            "label": "32 بكسل",
+                            "value": "32",
+                            "key": "gkv_gap-32"
+                        }
+                    ],
+                    "value": "12"
+                },
+                {
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "icon": "sicon-keyboard_arrow_down",
+                    "id": "gkv_radius",
+                    "label": "تدوير الزوايا",
+                    "source": "Manual",
+                    "required": false,
+                    "selected": [
+                        {
+                            "label": "18 بكسل",
+                            "value": "18",
+                            "key": "gkv_radius-18"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "بدون",
+                            "value": "0",
+                            "key": "gkv_radius-0"
+                        },
+                        {
+                            "label": "6 بكسل",
+                            "value": "6",
+                            "key": "gkv_radius-6"
+                        },
+                        {
+                            "label": "10 بكسل",
+                            "value": "10",
+                            "key": "gkv_radius-10"
+                        },
+                        {
+                            "label": "14 بكسل",
+                            "value": "14",
+                            "key": "gkv_radius-14"
+                        },
+                        {
+                            "label": "18 بكسل",
+                            "value": "18",
+                            "key": "gkv_radius-18"
+                        },
+                        {
+                            "label": "24 بكسل",
+                            "value": "24",
+                            "key": "gkv_radius-24"
+                        },
+                        {
+                            "label": "32 بكسل",
+                            "value": "32",
+                            "key": "gkv_radius-32"
+                        },
+                        {
+                            "label": "40 بكسل",
+                            "value": "40",
+                            "key": "gkv_radius-40"
+                        }
+                    ],
+                    "value": "18"
+                },
+                {
+                    "type": "static",
+                    "format": "title",
+                    "id": "subsection-desktop",
+                    "value": "<div id=\"gkv_desktop_marker\" style='position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:radial-gradient(circle at left center,#6241d9 0%,#3b2878 35%,#160f2a 62%,#020204 100%);border:1px solid rgba(139,109,255,.28);direction:rtl;margin-bottom:14px;font-weight:bold;'><svg aria-hidden='true' style='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;' viewBox='0 0 320 52' preserveAspectRatio='none'><polyline class='gk-line' pathLength='1' points='320,46 268,40 236,43 196,32 164,35 124,22 96,26 58,13 20,16' fill='none' stroke='rgba(160,133,255,.55)' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/><circle class='gk-dot' cx='20' cy='16' r='3' fill='#cabcff'/></svg><span style='position:relative;flex:0 0 auto;display:inline-flex;color:#cabcff;'><svg width='1.05em' height='1.05em' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2'/><path d='M8 21h8M12 17v4'/></svg></span><span style='position:relative;font-size:0.9em;font-weight:700;color:#fff;'>سطح المكتب — تخصيص اختياري</span></div>",
+                    "variant": "h5"
+                },
+                {
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "icon": "sicon-keyboard_arrow_down",
+                    "id": "gkv_columns_desktop",
+                    "label": "عدد الأعمدة على سطح المكتب (اختياري)",
+                    "source": "Manual",
+                    "required": false,
+                    "selected": [
+                        {
+                            "label": "نفس الجوال",
+                            "value": "inherit",
+                            "key": "gkv_columns_desktop-inherit"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "نفس الجوال",
+                            "value": "inherit",
+                            "key": "gkv_columns_desktop-inherit"
+                        },
+                        {
+                            "label": "1",
+                            "value": "1",
+                            "key": "gkv_columns_desktop-1"
+                        },
+                        {
+                            "label": "2",
+                            "value": "2",
+                            "key": "gkv_columns_desktop-2"
+                        },
+                        {
+                            "label": "3",
+                            "value": "3",
+                            "key": "gkv_columns_desktop-3"
+                        },
+                        {
+                            "label": "4",
+                            "value": "4",
+                            "key": "gkv_columns_desktop-4"
+                        },
+                        {
+                            "label": "5",
+                            "value": "5",
+                            "key": "gkv_columns_desktop-5"
+                        },
+                        {
+                            "label": "6",
+                            "value": "6",
+                            "key": "gkv_columns_desktop-6"
+                        }
+                    ],
+                    "value": "inherit"
+                },
+                {
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "icon": "sicon-keyboard_arrow_down",
+                    "id": "gkv_ratio_desktop",
+                    "label": "نسبة البطاقة على سطح المكتب (اختياري)",
+                    "source": "Manual",
+                    "required": false,
+                    "selected": [
+                        {
+                            "label": "نفس الجوال",
+                            "value": "inherit",
+                            "key": "gkv_ratio_desktop-inherit"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "نفس الجوال",
+                            "value": "inherit",
+                            "key": "gkv_ratio_desktop-inherit"
+                        },
+                        {
+                            "label": "٩ : ١٦ — طولي",
+                            "value": "9/16",
+                            "key": "gkv_ratio_desktop-9-16"
+                        },
+                        {
+                            "label": "٢ : ٣",
+                            "value": "2/3",
+                            "key": "gkv_ratio_desktop-2-3"
+                        },
+                        {
+                            "label": "٤ : ٥",
+                            "value": "4/5",
+                            "key": "gkv_ratio_desktop-4-5"
+                        },
+                        {
+                            "label": "١ : ١ — مربع",
+                            "value": "1/1",
+                            "key": "gkv_ratio_desktop-1-1"
+                        },
+                        {
+                            "label": "١٦ : ٩ — عريض",
+                            "value": "16/9",
+                            "key": "gkv_ratio_desktop-16-9"
+                        }
+                    ],
+                    "value": "inherit"
+                },
+                {
+                    "type": "static",
+                    "format": "title",
+                    "id": "gkv_details_head",
+                    "variant": "h6",
+                    "value": "<div id=\"gkv_details_head_marker\" style=\"display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#211931;margin:6px 0 0\"><svg width='1.2em' height='1.2em' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2l10 6-10 6L2 8l10-6z'/><path d='M2 12l10 6 10-6'/><path d='M2 16l10 6 10-6'/></svg>تفاصيل العرض</div>"
+                },
+                {
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "icon": "sicon-keyboard_arrow_down",
+                    "id": "gkv_alignment",
+                    "label": "محاذاة العنوان",
+                    "source": "Manual",
+                    "required": false,
+                    "selected": [
+                        {
+                            "label": "بداية السطر",
+                            "value": "start",
+                            "key": "gkv_alignment-start"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "بداية السطر",
+                            "value": "start",
+                            "key": "gkv_alignment-start"
+                        },
+                        {
+                            "label": "الوسط",
+                            "value": "center",
+                            "key": "gkv_alignment-center"
+                        }
+                    ],
+                    "value": "start"
+                },
+                {
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "icon": "sicon-keyboard_arrow_down",
+                    "id": "gkv_captions",
+                    "label": "عناوين المقاطع",
+                    "source": "Manual",
+                    "required": false,
+                    "selected": [
+                        {
+                            "label": "على الغلاف",
+                            "value": "overlay",
+                            "key": "gkv_captions-overlay"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "على الغلاف",
+                            "value": "overlay",
+                            "key": "gkv_captions-overlay"
+                        },
+                        {
+                            "label": "أسفل الغلاف",
+                            "value": "below",
+                            "key": "gkv_captions-below"
+                        },
+                        {
+                            "label": "إخفاء",
+                            "value": "none",
+                            "key": "gkv_captions-none"
+                        }
+                    ],
+                    "value": "overlay"
+                },
+                {
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "icon": "sicon-keyboard_arrow_down",
+                    "id": "gkv_play_icon",
+                    "label": "زر التشغيل",
+                    "source": "Manual",
+                    "required": false,
+                    "selected": [
+                        {
+                            "label": "زجاجي",
+                            "value": "glass",
+                            "key": "gkv_play_icon-glass"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "زجاجي",
+                            "value": "glass",
+                            "key": "gkv_play_icon-glass"
+                        },
+                        {
+                            "label": "ملوّن",
+                            "value": "solid",
+                            "key": "gkv_play_icon-solid"
+                        },
+                        {
+                            "label": "أيقونة فقط",
+                            "value": "minimal",
+                            "key": "gkv_play_icon-minimal"
+                        },
+                        {
+                            "label": "إخفاء",
+                            "value": "none",
+                            "key": "gkv_play_icon-none"
+                        }
+                    ],
+                    "value": "glass"
+                },
+                {
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "icon": "sicon-keyboard_arrow_down",
+                    "id": "gkv_products",
+                    "label": "رابط المنتج أو الزر",
+                    "source": "Manual",
+                    "required": false,
+                    "selected": [
+                        {
+                            "label": "أيقونة على الغلاف",
+                            "value": "badge",
+                            "key": "gkv_products-badge"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "أيقونة على الغلاف",
+                            "value": "badge",
+                            "key": "gkv_products-badge"
+                        },
+                        {
+                            "label": "بطاقة أسفل المقطع",
+                            "value": "card",
+                            "key": "gkv_products-card"
+                        },
+                        {
+                            "label": "داخل المشغّل فقط",
+                            "value": "viewer",
+                            "key": "gkv_products-viewer"
+                        },
+                        {
+                            "label": "إخفاء",
+                            "value": "none",
+                            "key": "gkv_products-none"
+                        }
+                    ],
+                    "value": "badge"
+                },
+                {
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "id": "gkv_product_action",
+                    "label": "إجراء النقر على المنتج",
+                    "source": "Manual",
+                    "required": false,
+                    "options": [
+                        {
+                            "label": "فتح صفحة المنتج",
+                            "value": "view",
+                            "key": "gkv_product_action-view"
+                        },
+                        {
+                            "label": "إضافة مباشرة للسلة",
+                            "value": "cart",
+                            "key": "gkv_product_action-cart"
+                        }
+                    ],
+                    "selected": [
+                        {
+                            "value": "view",
+                            "label": "فتح صفحة المنتج",
+                            "key": "gkv_product_action-view"
+                        }
+                    ],
+                    "value": "view"
+                },
+                {
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "icon": "sicon-keyboard_arrow_down",
+                    "id": "gkv_cover_fit",
+                    "label": "ملاءمة الغلاف",
+                    "source": "Manual",
+                    "required": false,
+                    "selected": [
+                        {
+                            "label": "ملء الإطار",
+                            "value": "cover",
+                            "key": "gkv_cover_fit-cover"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "ملء الإطار",
+                            "value": "cover",
+                            "key": "gkv_cover_fit-cover"
+                        },
+                        {
+                            "label": "إظهار المقطع كاملًا",
+                            "value": "contain",
+                            "key": "gkv_cover_fit-contain"
+                        },
+                        {
+                            "label": "خلفية ضبابية",
+                            "value": "blur",
+                            "key": "gkv_cover_fit-blur"
+                        }
+                    ],
+                    "value": "cover"
+                },
+                {
+                    "type": "boolean",
+                    "format": "switch",
+                    "icon": "sicon-toggle-off",
+                    "id": "gkv_arrows",
+                    "label": "إظهار أسهم التنقل",
+                    "required": false,
+                    "selected": true,
+                    "value": true
+                },
+                {
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "icon": "sicon-keyboard_arrow_down",
+                    "id": "gkv_pagination",
+                    "label": "مؤشر التنقل",
+                    "source": "Manual",
+                    "required": false,
+                    "selected": [
+                        {
+                            "label": "نقاط",
+                            "value": "dots",
+                            "key": "gkv_pagination-dots"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "نقاط",
+                            "value": "dots",
+                            "key": "gkv_pagination-dots"
+                        },
+                        {
+                            "label": "شريط",
+                            "value": "line",
+                            "key": "gkv_pagination-line"
+                        },
+                        {
+                            "label": "إخفاء",
+                            "value": "none",
+                            "key": "gkv_pagination-none"
+                        }
+                    ],
+                    "value": "dots"
+                },
+                {
+                    "type": "static",
+                    "format": "title",
+                    "id": "gkv_colors",
+                    "variant": "h6",
+                    "value": "<div id=\"gkv_colors_marker\" style=\"display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#211931;margin:6px 0 0\"><svg width='1.2em' height='1.2em' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='13.5' cy='6.5' r='.7' fill='currentColor' stroke='none'/><circle cx='17' cy='10.5' r='.7' fill='currentColor' stroke='none'/><circle cx='8' cy='7.5' r='.7' fill='currentColor' stroke='none'/><circle cx='6.5' cy='12.5' r='.7' fill='currentColor' stroke='none'/><path d='M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.83-.44-1.12-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z'/></svg>الألوان</div>"
+                },
+                {
+                    "type": "string",
+                    "format": "color",
+                    "icon": "sicon-brush",
+                    "id": "gkv_accent",
+                    "label": "لون التمييز",
+                    "required": false,
+                    "value": "#6544E8"
+                },
+                {
+                    "type": "string",
+                    "format": "color",
+                    "icon": "sicon-brush",
+                    "id": "gkv_background",
+                    "label": "خلفية القسم",
+                    "required": false,
+                    "value": "#FFFFFF"
+                },
+                {
+                    "type": "string",
+                    "format": "color",
+                    "icon": "sicon-brush",
+                    "id": "gkv_foreground",
+                    "label": "لون النص",
+                    "required": false,
+                    "value": "#221D2C"
+                },
+                {
+                    "type": "static",
+                    "format": "title",
+                    "id": "gkv_spacing",
+                    "variant": "h6",
+                    "value": "<div id=\"gkv_spacing_marker\" style=\"display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#211931;margin:6px 0 0\"><svg width='1.2em' height='1.2em' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v18M8 6l4-3 4 3M8 18l4 3 4-3'/></svg>المسافات حول القسم</div>"
+                },
+                {
+                    "type": "items",
+                    "icon": "sicon-keyboard_arrow_down",
+                    "id": "space_top",
+                    "label": "المسافة فوق القسم",
+                    "format": "dropdown-list",
+                    "source": "Manual",
+                    "required": false,
+                    "selected": [
+                        {
+                            "label": "متوسطة",
+                            "value": "md",
+                            "key": "space_top-md"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "بدون",
+                            "value": "none",
+                            "key": "space_top-none"
+                        },
+                        {
+                            "label": "ضيقة",
+                            "value": "xs",
+                            "key": "space_top-xs"
+                        },
+                        {
+                            "label": "صغيرة",
+                            "value": "sm",
+                            "key": "space_top-sm"
+                        },
+                        {
+                            "label": "متوسطة",
+                            "value": "md",
+                            "key": "space_top-md"
+                        },
+                        {
+                            "label": "كبيرة",
+                            "value": "lg",
+                            "key": "space_top-lg"
+                        },
+                        {
+                            "label": "كبيرة جدًا",
+                            "value": "xl",
+                            "key": "space_top-xl"
+                        }
+                    ],
+                    "description": "المسافة الفاضية فوق محتوى القسم.",
+                    "value": "md"
+                },
+                {
+                    "type": "items",
+                    "icon": "sicon-keyboard_arrow_down",
+                    "id": "space_bottom",
+                    "label": "المسافة تحت القسم",
+                    "format": "dropdown-list",
+                    "source": "Manual",
+                    "required": false,
+                    "selected": [
+                        {
+                            "label": "متوسطة",
+                            "value": "md",
+                            "key": "space_bottom-md"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "بدون",
+                            "value": "none",
+                            "key": "space_bottom-none"
+                        },
+                        {
+                            "label": "ضيقة",
+                            "value": "xs",
+                            "key": "space_bottom-xs"
+                        },
+                        {
+                            "label": "صغيرة",
+                            "value": "sm",
+                            "key": "space_bottom-sm"
+                        },
+                        {
+                            "label": "متوسطة",
+                            "value": "md",
+                            "key": "space_bottom-md"
+                        },
+                        {
+                            "label": "كبيرة",
+                            "value": "lg",
+                            "key": "space_bottom-lg"
+                        },
+                        {
+                            "label": "كبيرة جدًا",
+                            "value": "xl",
+                            "key": "space_bottom-xl"
+                        }
+                    ],
+                    "description": "المسافة الفاضية تحت محتوى القسم.",
+                    "value": "md"
+                },
+                {
+                    "type": "static",
+                    "format": "title",
+                    "id": "gkv_content_head",
+                    "variant": "h6",
+                    "value": "<div id=\"gkv_content_head_marker\" style=\"display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#211931;margin:6px 0 0\"><svg width='1.2em' height='1.2em' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 7V5h16v2M9 20h6M12 5v15'/></svg>عنوان المعرض</div>"
+                },
+                {
+                    "type": "string",
+                    "format": "text",
+                    "icon": "sicon-format-text-alt",
+                    "id": "gkv_tagline",
+                    "label": "سطر فوق العنوان",
+                    "multilanguage": true,
+                    "required": false,
+                    "value": "",
+                    "minLength": 0,
+                    "maxLength": 80
+                },
+                {
+                    "type": "string",
+                    "format": "text",
+                    "icon": "sicon-format-text-alt",
+                    "id": "gkv_title",
+                    "label": "العنوان الرئيسي",
+                    "multilanguage": true,
+                    "required": false,
+                    "value": "شاهد المقاطع",
+                    "minLength": 0,
+                    "maxLength": 80
+                },
+                {
+                    "type": "static",
+                    "format": "title",
+                    "id": "gkv_clips_head",
+                    "variant": "h6",
+                    "value": "<div id=\"gkv_clips_head_marker\" style=\"display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#211931;margin:6px 0 0\"><svg width='1.2em' height='1.2em' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2l10 6-10 6L2 8l10-6z'/><path d='M2 12l10 6 10-6'/><path d='M2 16l10 6 10-6'/></svg>المقاطع والمنتجات</div>"
+                },
+                {
+                    "id": "gkv_videos",
+                    "type": "collection",
+                    "format": "collection",
+                    "required": false,
+                    "minLength": 0,
+                    "maxLength": 24,
+                    "item_label": "مقطع",
+                    "value": [],
+                    "fields": [
+                        {
+                            "type": "string",
+                            "format": "text",
+                            "icon": "sicon-format-text-alt",
+                            "id": "gkv_clip_name",
+                            "label": "عنوان المقطع",
+                            "multilanguage": true,
+                            "required": false,
+                            "value": "",
+                            "minLength": 0,
+                            "maxLength": 60
+                        },
+                        {
+                            "type": "string",
+                            "icon": "sicon-link",
+                            "id": "gkv_src",
+                            "label": "رابط الفيديو",
+                            "format": "text",
+                            "required": false,
+                            "placeholder": "https://example.com/video.mp4",
+                            "description": "أضف رابطًا مباشرًا لملف فيديو مثل MP4."
+                        },
+                        {
+                            "type": "boolean",
+                            "format": "switch",
+                            "icon": "sicon-toggle-off",
+                            "id": "gkv_more",
+                            "label": "الغلاف والوصف وربط المنتج",
+                            "required": false,
+                            "selected": false,
+                            "value": false
+                        },
+                        {
+                            "type": "string",
+                            "icon": "sicon-image",
+                            "id": "gkv_poster",
+                            "label": "صورة الغلاف",
+                            "format": "image",
+                            "required": false,
+                            "description": "اختياري. يُستخدم أول إطار من المقطع عند تركه فارغًا."
+                        },
+                        {
+                            "type": "string",
+                            "format": "text",
+                            "icon": "sicon-format-text-alt",
+                            "id": "gkv_details",
+                            "label": "وصف قصير",
+                            "multilanguage": true,
+                            "required": false,
+                            "value": "",
+                            "minLength": 0,
+                            "maxLength": 160
+                        },
+                        {
+                            "type": "items",
+                            "icon": "sicon-shopping-bag",
+                            "id": "gkv_product",
+                            "label": "المنتج المرتبط",
+                            "format": "dropdown-list",
+                            "source": "products",
+                            "searchable": true,
+                            "multichoice": false,
+                            "required": false,
+                            "description": "اختر منتجًا من متجرك. ينتقل الزائر إلى صفحته عند الضغط على الزر.",
+                            "selected": [],
+                            "options": [],
+                            "maxLength": 1,
+                            "minLength": 0,
+                            "value": []
+                        },
+                        {
+                            "type": "string",
+                            "icon": "sicon-link",
+                            "id": "gkv_link",
+                            "label": "رابط الزر المخصّص",
+                            "format": "text",
+                            "required": false,
+                            "placeholder": "https://",
+                            "description": "اتركه فارغًا لاستخدام رابط المنتج المرتبط."
+                        },
+                        {
+                            "type": "string",
+                            "format": "text",
+                            "icon": "sicon-format-text-alt",
+                            "id": "gkv_cta",
+                            "label": "نص الزر",
+                            "multilanguage": true,
+                            "required": false,
+                            "value": "",
+                            "minLength": 0,
+                            "maxLength": 32
+                        }
+                    ]
+                },
+                {
+                    "type": "static",
+                    "format": "title",
+                    "id": "gkv_play_head",
+                    "variant": "h6",
+                    "value": "<div id=\"gkv_play_head_marker\" style=\"display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#211931;margin:6px 0 0\"><svg width='1.2em' height='1.2em' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 12a9 9 0 0 1 15-6.7L21 8'/><path d='M21 3v5h-5'/><path d='M21 12a9 9 0 0 1-15 6.7L3 16'/><path d='M3 21v-5h5'/></svg>إعدادات المشغّل</div>"
+                },
+                {
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "icon": "sicon-keyboard_arrow_down",
+                    "id": "gkv_preview",
+                    "label": "معاينة صامتة على الغلاف",
+                    "source": "Manual",
+                    "required": false,
+                    "selected": [
+                        {
+                            "label": "عند مرور المؤشر",
+                            "value": "hover",
+                            "key": "gkv_preview-hover"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "عند مرور المؤشر",
+                            "value": "hover",
+                            "key": "gkv_preview-hover"
+                        },
+                        {
+                            "label": "تلقائيًا في الشاشة",
+                            "value": "auto",
+                            "key": "gkv_preview-auto"
+                        },
+                        {
+                            "label": "إيقاف",
+                            "value": "off",
+                            "key": "gkv_preview-off"
+                        }
+                    ],
+                    "value": "hover",
+                    "description": "تتوقف المعاينة عند تفعيل تقليل الحركة في الجهاز."
+                },
+                {
+                    "type": "boolean",
+                    "format": "switch",
+                    "icon": "sicon-toggle-off",
+                    "id": "gkv_silent",
+                    "label": "بدء التشغيل بدون صوت",
+                    "required": false,
+                    "selected": true,
+                    "value": true
+                },
+                {
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "icon": "sicon-keyboard_arrow_down",
+                    "id": "gkv_fit",
+                    "label": "ملاءمة الفيديو",
+                    "source": "Manual",
+                    "required": false,
+                    "selected": [
+                        {
+                            "label": "تلقائي",
+                            "value": "auto",
+                            "key": "gkv_fit-auto"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "تلقائي",
+                            "value": "auto",
+                            "key": "gkv_fit-auto"
+                        },
+                        {
+                            "label": "ملء الإطار",
+                            "value": "cover",
+                            "key": "gkv_fit-cover"
+                        },
+                        {
+                            "label": "إظهار المقطع كاملًا",
+                            "value": "contain",
+                            "key": "gkv_fit-contain"
+                        },
+                        {
+                            "label": "خلفية ضبابية",
+                            "value": "blur",
+                            "key": "gkv_fit-blur"
+                        }
+                    ],
+                    "value": "auto"
+                },
+                {
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "icon": "sicon-keyboard_arrow_down",
+                    "id": "gkv_speed",
+                    "label": "سرعة التشغيل",
+                    "source": "Manual",
+                    "required": false,
+                    "selected": [
+                        {
+                            "label": "عادية",
+                            "value": "1",
+                            "key": "gkv_speed-1"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "٠٫٧٥×",
+                            "value": "0.75",
+                            "key": "gkv_speed-0.75"
+                        },
+                        {
+                            "label": "عادية",
+                            "value": "1",
+                            "key": "gkv_speed-1"
+                        },
+                        {
+                            "label": "١٫٢٥×",
+                            "value": "1.25",
+                            "key": "gkv_speed-1.25"
+                        },
+                        {
+                            "label": "١٫٥×",
+                            "value": "1.5",
+                            "key": "gkv_speed-1.5"
+                        },
+                        {
+                            "label": "٢×",
+                            "value": "2",
+                            "key": "gkv_speed-2"
+                        }
+                    ],
+                    "value": "1"
+                },
+                {
+                    "type": "items",
+                    "format": "radio-list",
+                    "id": "gkv_ending",
+                    "label": "عند نهاية المقطع",
+                    "source": "Manual",
+                    "required": false,
+                    "options": [
+                        {
+                            "label": "تكرار",
+                            "value": "repeat",
+                            "key": "gkv_ending-repeat"
+                        },
+                        {
+                            "label": "المقطع التالي",
+                            "value": "next",
+                            "key": "gkv_ending-next"
+                        },
+                        {
+                            "label": "توقّف",
+                            "value": "stop",
+                            "key": "gkv_ending-stop"
+                        }
+                    ],
+                    "selected": [
+                        {
+                            "label": "المقطع التالي",
+                            "value": "next",
+                            "key": "gkv_ending-next"
+                        }
+                    ],
+                    "value": "next"
+                },
+                {
+                    "type": "boolean",
+                    "format": "switch",
+                    "icon": "sicon-toggle-off",
+                    "id": "gkv_wrap",
+                    "label": "العودة إلى البداية بعد آخر مقطع",
+                    "required": false,
+                    "selected": true,
+                    "value": true
+                },
+                {
+                    "type": "boolean",
+                    "format": "switch",
+                    "icon": "sicon-toggle-off",
+                    "id": "gkv_progress",
+                    "label": "إظهار شريط التقدّم والوقت",
+                    "required": false,
+                    "selected": true,
+                    "value": true
+                }
+            ]
         }
     ],
     "features": []

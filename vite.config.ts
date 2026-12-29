@@ -68,15 +68,17 @@ window.customComponents = (window.customComponents || []).map((url) => {
   };
 }
 
-export default defineConfig({
-plugins: [
-  sallaTransformPlugin(),
-  sallaBuildPlugin(),
-  duplicateSharedPerComponentPlugin(),
-  sallaDemoPlugin({
-    // Uncomment to preview only specific components
-    // components: ['interactive-product']
-  }),
-  fixWindowsDemoFsUrlsPlugin(),
-]
+export default defineConfig(async ({ mode }) => {
+  const videoDemo =
+    mode === 'video' ? await import('./demo/video-gallery/plugin.mjs') : null;
+  return {
+    plugins: [
+      sallaTransformPlugin(),
+      sallaBuildPlugin(),
+      duplicateSharedPerComponentPlugin(),
+      sallaDemoPlugin(videoDemo ? videoDemo.videoOptions() : {}),
+      videoDemo && videoDemo.videoDemoPlugin(),
+      fixWindowsDemoFsUrlsPlugin(),
+    ],
+  };
 });
